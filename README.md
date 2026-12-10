@@ -1,0 +1,112 @@
+# Zombie Simulation — Stage 1
+
+This project models a zombie outbreak as it happens on its own. Humans move around, try to avoid zombies, and sometimes defend themselves. Zombies pursue nearby humans, infections take time to develop, and zombies eventually decay. Those interactions change the population over time.
+
+**This is a simulation, not a playable game.** There is no player character, keyboard movement, combat input, score, or level progression. The dashboard lets you set up an experiment and observe it.
+
+## Run it
+
+You need **Python 3.10 or newer** and a modern browser. There are no packages to install.
+
+Download this repository using **Code → Download ZIP**, unzip it, and open a terminal in the `ZombieSimulation-main` folder. Run:
+
+```bash
+python3 run.py
+```
+
+On Windows, use `py run.py` if `python3` is unavailable. The dashboard opens automatically at **http://127.0.0.1:8765**. Keep the terminal open while using it. Press **Ctrl+C** in the terminal to stop the server.
+
+If the address is already in use:
+
+```bash
+python3 run.py --port 8766
+```
+
+Choose **Start simulation** to observe automatic behavior. **Pause**, **Step +1**, and **Reset run** control observation. Settings take effect when you choose **Apply & reset**. **Export CSV** saves population counts from tick 0 through the current tick.
+
+## Run without a server
+
+This command runs a complete experiment, prints its result, and saves a portable replay:
+
+```bash
+python3 simulate.py
+```
+
+Open `output/replay.html` in a browser to watch the recorded run. It works without a server or an internet connection. Its conditions are fixed because it is a recording. The same folder contains `population.csv` and `summary.json`.
+
+Other examples:
+
+```bash
+python3 simulate.py --scenario defense --seed 42 --output output/defense
+python3 simulate.py --scenario spread --seed 7 --output output/spread
+```
+
+## What changes during a run?
+
+| Population | What it means | How it changes |
+|---|---|---|
+| Human | Susceptible, uninfected human | Can become infected after an encounter |
+| Infected | Human during incubation | Becomes a zombie after the incubation period |
+| Zombie | Active zombie | Can be removed by human defense or decay |
+| Removed | Zombie no longer active | Remains in the accounting, but cannot move or infect |
+
+Humans usually flee zombies within four cells. Zombies usually pursue humans within seven cells. Random movement keeps the system from following a single fixed pattern. Nearby encounters, infection delays, defense, and decay interact to produce changing population curves.
+
+The run stops when no infection or zombies remain (**contained**), all humans have turned (**overrun**), or the configured tick limit is reached (**time limit**). A time limit does not imply containment.
+
+## Results you can reproduce
+
+The repository includes 60 completed trials: three scenarios across seeds 42–61. With seed 42:
+
+| Scenario | End tick | Humans remaining | Active zombies | Result |
+|---|---:|---:|---:|---|
+| Baseline outbreak | 93 | 0 | 135 | Overrun |
+| High transmission | 81 | 0 | 148 | Overrun |
+| Stronger defense | 184 | 83 | 0 | Contained |
+
+![Recorded population changes for three scenarios](experiments/population.svg)
+
+See [the full results and raw data](experiments/RESULTS.md). Generate them again with:
+
+```bash
+python3 experiment.py
+```
+
+These are outcomes of a fictional model. The probabilities are modeling choices, and ticks do not represent a real-world duration. Matching settings, seed, and model code reproduce a run; use the same Python version for exact reproduction.
+
+## Stage 1 requirements
+
+| Assignment requirement | Where this project addresses it |
+|---|---|
+| Concrete, runnable prototype | `run.py` dashboard and `simulate.py` standalone experiment |
+| Simple but nontrivial behavior | Autonomous pursuit and fleeing, delayed infection, defense, decay |
+| Varying human and/or zombie populations | Four population counters, time-series chart, CSV history |
+| Simulation | All agent movement and encounters are decided by the model |
+
+The screenshot supplied for this stage does not specify a programming language, multiplayer features, or parallel processing. This implementation covers Stage 1.
+
+## Project files
+
+| File or folder | Purpose |
+|---|---|
+| `simulation/model.py` | Agents, seeded randomness, spatial queries, and tick rules |
+| `run.py` | Local server and dashboard endpoints |
+| `web/` | Browser interface, map, chart, and observation controls |
+| `simulate.py` | Complete experiment with CSV, JSON, and HTML replay output |
+| `simulation/replay.py` | Self-contained replay exporter |
+| `experiment.py` | Reproduces the 60-run comparison and chart |
+| `experiments/` | Measured results and per-tick CSV files |
+| `docs/MODEL.md` | Rules, assumptions, update order, and parameter definitions |
+| `tests/` | Model, HTTP handler, and replay export tests |
+
+## Check the code
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Tests check reproducibility, population accounting, movement bounds, infection timing, defense, decay, stopping rules, request validation, CSV output, and replay export. The HTTP handler tests use in-memory requests so they also work in environments that prohibit opening a port. GitHub Actions runs the tests and checks that the experiment output still matches the committed results.
+
+The local build was checked with Python 3.15. Model runs and HTTP handler tests passed. A live browser/server check was unavailable in the build environment because local listening sockets and local-file browser navigation were blocked. The dashboard's JavaScript was checked separately; visual layout still needs a browser review.
+
+The dashboard keeps one experiment in memory. Multiple tabs connected to the same running server share that experiment; use one tab for observation. Export results before resetting or stopping the server.
