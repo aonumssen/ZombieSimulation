@@ -1,0 +1,21 @@
+Default defense (0.10), seed 42:
+Run 1: 1,000 agents, 4 process(es), seed 42
+ tick | humans | zombies | removed
+    0 |    950 |      50 |       0
+   10 |    704 |     246 |      50
+   20 |    330 |     547 |     123
+   30 |     46 |     791 |     163
+Time limit after 30 ticks; 0.288 seconds.
+Saved run 1 to output/demo.sqlite3
+
+Stronger defense (0.55), seed 42:
+Run 2: 1,000 agents, 4 process(es), seed 42
+ tick | humans | zombies | removed
+    0 |    950 |      50 |       0
+   10 |    925 |       8 |      67
+   20 |    923 |       5 |      72
+   30 |    921 |       2 |      77
+   40 |    920 |       2 |      78
+   42 |    920 |       0 |      80
+Contained after 42 ticks; 0.349 seconds.
+Saved run 2 to output/demo.sqlite3
