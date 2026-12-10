@@ -1,5 +1,7 @@
 # Zombie Simulation — Stage 1
 
+All of the code for this section is in **`stage1.py`**, including the simulation, browser dashboard, experiment tools, and built-in tests. It runs on its own with no supporting code files.
+
 This project models a zombie outbreak as it happens on its own. Humans move around, try to avoid zombies, and sometimes defend themselves. Zombies pursue nearby humans, infections take time to develop, and zombies eventually decay. Those interactions change the population over time.
 
 **This is a simulation, not a playable game.** There is no player character, keyboard movement, combat input, score, or level progression. The dashboard lets you set up an experiment and observe it.
@@ -8,7 +10,7 @@ This project models a zombie outbreak as it happens on its own. Humans move arou
 
 You need **Python 3.10 or newer** and a modern browser. There are no packages to install.
 
-Download this repository using **Code → Download ZIP**, unzip it, and open a terminal in the `ZombieSimulation-main` folder. Run:
+Download `stage1.py` using the file’s **Download raw file** button, or download the repository using **Code → Download ZIP** and unzip it. Open a terminal in the folder containing `stage1.py` and run:
 
 ```bash
 python3 stage1.py
@@ -29,7 +31,7 @@ Choose **Start simulation** to observe automatic behavior. **Pause**, **Step +1*
 This command runs a complete experiment, prints its result, and saves a portable replay:
 
 ```bash
-python3 simulate.py
+python3 stage1.py --headless
 ```
 
 Open `output/replay.html` in a browser to watch the recorded run. It works without a server or an internet connection. Its conditions are fixed because it is a recording. The same folder contains `population.csv` and `summary.json`.
@@ -37,8 +39,8 @@ Open `output/replay.html` in a browser to watch the recorded run. It works witho
 Other examples:
 
 ```bash
-python3 simulate.py --scenario defense --seed 42 --output output/defense
-python3 simulate.py --scenario spread --seed 7 --output output/spread
+python3 stage1.py --headless --scenario defense --seed 42 --output output/defense
+python3 stage1.py --headless --scenario spread --seed 7 --output output/spread
 ```
 
 ## What changes during a run?
@@ -69,7 +71,7 @@ The repository includes 60 completed trials: three scenarios across seeds 42–6
 See [the full results and raw data](experiments/RESULTS.md). Generate them again with:
 
 ```bash
-python3 experiment.py
+python3 stage1.py --experiment
 ```
 
 These are outcomes of a fictional model. The probabilities are modeling choices, and ticks do not represent a real-world duration. Matching settings, seed, and model code reproduce a run; use the same Python version for exact reproduction.
@@ -78,7 +80,7 @@ These are outcomes of a fictional model. The probabilities are modeling choices,
 
 | Assignment requirement | Where this project addresses it |
 |---|---|
-| Concrete, runnable prototype | `stage1.py` dashboard and `simulate.py` standalone experiment |
+| Concrete, runnable prototype | `stage1.py` dashboard and headless experiment modes |
 | Simple but nontrivial behavior | Autonomous pursuit and fleeing, delayed infection, defense, decay |
 | Varying human and/or zombie populations | Four population counters, time-series chart, CSV history |
 | Simulation | All agent movement and encounters are decided by the model |
@@ -89,23 +91,19 @@ The screenshot supplied for this stage does not specify a programming language, 
 
 | File or folder | Purpose |
 |---|---|
-| `simulation/model.py` | Agents, seeded randomness, spatial queries, and tick rules |
-| `stage1.py` | Local server and dashboard endpoints |
-| `web/` | Browser interface, map, chart, and observation controls |
-| `simulate.py` | Complete experiment with CSV, JSON, and HTML replay output |
-| `simulation/replay.py` | Self-contained replay exporter |
-| `experiment.py` | Reproduces the 60-run comparison and chart |
-| `experiments/` | Measured results and per-tick CSV files |
+| `stage1.py` | All code: model, dashboard, embedded HTML/CSS/JavaScript, exports, experiments, and tests |
 | `docs/MODEL.md` | Rules, assumptions, update order, and parameter definitions |
-| `tests/` | Model, HTTP handler, and replay export tests |
+| `experiments/` | Recorded results, charts, and population data |
+
+Only `stage1.py` is required to run the simulation. The other files contain documentation and results.
 
 ## Check the code
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 stage1.py --test
 ```
 
-Tests check reproducibility, population accounting, movement bounds, infection timing, defense, decay, stopping rules, request validation, CSV output, and replay export. The HTTP handler tests use in-memory requests so they also work in environments that prohibit opening a port. GitHub Actions runs the tests and checks that the experiment output still matches the committed results.
+The tests built into `stage1.py` check reproducibility, population accounting, movement bounds, infection timing, defense, decay, stopping rules, request validation, CSV output, and replay export. The HTTP handler checks use in-memory requests so they also work in environments that prohibit opening a port. GitHub Actions runs the tests and checks that the experiment output still matches the committed results.
 
 The local build was checked with Python 3.15. Model runs and HTTP handler tests passed. A live browser/server check was unavailable in the build environment because local listening sockets and local-file browser navigation were blocked. The dashboard's JavaScript was checked separately; visual layout still needs a browser review.
 
