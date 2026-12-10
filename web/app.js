@@ -188,7 +188,7 @@ if (replay) {
   document.title = "Zombie Simulation | Saved replay";
   document.querySelector(".section-heading h2").textContent = "Recorded conditions.";
   document.querySelector(".section-heading p").textContent = "A recorded model run. Start the replay to inspect what happened.";
-  document.querySelector(".observe-note").textContent = "To run new experiments with different settings, launch python3 run.py from the project folder.";
+  document.querySelector(".observe-note").textContent = "To run new experiments with different settings, launch python3 stage1.py from the project folder.";
   $("apply").textContent = "Settings fixed in saved replay";
   $("export").addEventListener("click", (event) => {
     event.preventDefault();
@@ -209,5 +209,5 @@ async function reset(config) {
 }
 
 api("/api/state").then((state) => { syncFields(state.config); render(state); }).catch((error) => {
-  message(error.message + " Start the dashboard with python3 run.py.", true);
+  message(error.message + " Start the dashboard with python3 stage1.py.", true);
 });

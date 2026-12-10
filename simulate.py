@@ -6,7 +6,7 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 
-from run import csv_data
+from stage1 import csv_data
 from simulation import Config, Simulation
 from simulation.replay import export_replay
 

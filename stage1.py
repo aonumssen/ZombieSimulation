@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start the local observation dashboard. No third-party packages required."""
+"""Start the Stage 1 observation dashboard. No third-party packages required."""
 
 import argparse
 import csv
@@ -105,7 +105,7 @@ def main():
     try:
         server = Dashboard(("127.0.0.1", args.port))
     except OSError as error:
-        parser.exit(1, f"Could not start the dashboard: {error}\nTry python3 run.py --port 8766\n")
+        parser.exit(1, f"Could not start the dashboard: {error}\nTry python3 stage1.py --port 8766\n")
     url = f"http://127.0.0.1:{server.server_port}"
     print(f"Zombie Simulation is running at {url}\nPress Ctrl+C to stop.", flush=True)
     if not args.no_browser:
