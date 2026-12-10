@@ -5,9 +5,49 @@ An autonomous zombie outbreak simulation. Humans flee, zombies pursue, and encou
 | Stage | Code | Focus |
 |---|---|---|
 | Stage 1 | [stage1.py](stage1.py) | Small prototype with an observation window |
-| Stage 2 | [stage2.py](stage2.py) | Larger populations, SQLite, and parallel processing |
+| Stage 2 | [stage2.py](stage2.py) | Separate assignment: larger populations, SQLite, and parallel processing |
+| Combined | [simulation.py](simulation.py) | Complete simulation: visual observation, SQLite, and parallel processing |
 
-Each stage has one self-contained Python file. Stage 2 uses only the Python standard library; no packages or database server need to be installed.
+Each file runs independently. Keep `stage2.py` for the Stage 2 assignment and use `simulation.py` as the combined project. All three use the Python standard library; no packages or database server need to be installed.
+
+
+## Combined simulation
+
+The complete version is in **`simulation.py`**. It combines Stage 1's observation window and population graph with Stage 2's scalable model, worker processes, and SQLite storage. It does not import either stage file.
+
+Run the window with Python 3.10 or newer and Tkinter:
+
+```bash
+python3 simulation.py
+```
+
+The default is 9,500 humans and 500 zombies, with up to four computing workers. All agents act automatically. Pause pauses observation and simulation time; Reset saves the current run and restarts with the same settings and seed. Closing the window also saves the current run. Interrupted runs are recorded as `Stopped`.
+
+For terminal mode, which does not need Tkinter:
+
+```bash
+python3 simulation.py --headless
+```
+
+The combined version saves to `simulation.sqlite3` by default. To observe a smaller population with Stage 1's original starting settings:
+
+```bash
+python3 simulation.py --humans 100 --zombies 8 --width 48 --height 30 --ticks 300
+```
+
+The underlying rules are the parallel model described below, so this preset does not reproduce Stage 1's exact trajectories. Multiple agents can overlap on the display; the population counts include all agents.
+
+Other commands are also self-contained:
+
+```bash
+python3 simulation.py --test
+python3 simulation.py --benchmark --ticks 30 --db output/combined_experiments.sqlite3
+python3 simulation.py --headless --csv output/combined_population.csv
+```
+
+Benchmark exports go to `simulation_results/` by default. They are separate from the recorded Stage 2 assignment experiments.
+
+The combined version passed seven check groups, including saved interrupted runs and matching results between frame-by-frame and terminal execution. Separate comparisons with one and four computing processes matched `stage2.py` exactly for the same settings. Native Tkinter windows aborted in the build environment, so the live window and its controls could not be inspected here; model logic, generated image data, and terminal mode were verified.
 
 ## Stage 2
 
