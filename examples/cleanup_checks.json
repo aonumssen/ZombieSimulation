@@ -1,0 +1,119 @@
+{
+  "scenario_comparisons": 26,
+  "all_scenarios_match": true,
+  "scenarios": [
+    "midterm1-42",
+    "midterm1-7",
+    "midterm1-99",
+    "midterm2-1-42",
+    "midterm2-1-43",
+    "midterm2-1-44",
+    "midterm2-1-45",
+    "midterm2-2-42",
+    "midterm2-2-43",
+    "midterm2-2-44",
+    "midterm2-2-45",
+    "simulation.py-adaptive-42",
+    "simulation.py-adaptive-7",
+    "simulation.py-adaptive-99",
+    "simulation.py-basic-42",
+    "simulation.py-basic-7",
+    "simulation.py-basic-99",
+    "stage1-42",
+    "stage1-7",
+    "stage1-99",
+    "stage2.py-None-42",
+    "stage2.py-None-7",
+    "stage2.py-None-99",
+    "stage3.py-None-42",
+    "stage3.py-None-7",
+    "stage3.py-None-99"
+  ],
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "simulation.py",
+        "--test"
+      ],
+      "passed": true
+    },
+    {
+      "command": [
+        "python3",
+        "stage2.py",
+        "--test"
+      ],
+      "passed": true
+    },
+    {
+      "command": [
+        "python3",
+        "stage3.py",
+        "--test"
+      ],
+      "passed": true
+    },
+    {
+      "command": [
+        "python3",
+        "Midterm#1.py",
+        "--test"
+      ],
+      "passed": true
+    },
+    {
+      "command": [
+        "python3",
+        "simulation.py",
+        "--benchmark",
+        "--sizes",
+        "100",
+        "--worker-counts",
+        "1",
+        "2",
+        "--repeats",
+        "1",
+        "--ticks",
+        "5",
+        "--seed",
+        "42",
+        "--db",
+        "/tmp/zombie-cleanup-benchmark.sqlite3",
+        "--results",
+        "/tmp/zombie-cleanup-benchmark"
+      ],
+      "passed": true
+    },
+    {
+      "command": [
+        "python3",
+        "Midterm#2/Midterm#2.py"
+      ],
+      "passed": true
+    }
+  ],
+  "preserved_record_files": [
+    "stage2_results/demo_population.csv",
+    "stage2_results/demo.txt",
+    "stage2_results/runs.csv",
+    "stage2_results/default_population.csv",
+    "stage2_results/defense_population.csv",
+    "stage2_results/runs.json",
+    "stage3_results/runs.csv",
+    "stage3_results/runs.json",
+    "Midterm#2/results/v2_seed45.json",
+    "Midterm#2/results/v1_seed42.json",
+    "Midterm#2/results/v1_seed43.json",
+    "Midterm#2/results/v2_seed44.json",
+    "Midterm#2/results/verification.json",
+    "Midterm#2/results/v1_seed44.json",
+    "Midterm#2/results/console.txt",
+    "Midterm#2/results/v2_seed43.json",
+    "Midterm#2/results/v2_seed42.json",
+    "Midterm#2/results/pipeline.json",
+    "Midterm#2/results/v1_seed45.json",
+    "Midterm#2/intermediate/checks_v0.py",
+    "Midterm#2/intermediate/initial_gate.txt"
+  ]
+}

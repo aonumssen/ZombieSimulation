@@ -67,8 +67,8 @@ def nearby(agents, grid, i, radius, enemy):
 
 
 def move_batch(job):
-    """Find nearby opponents and calculate this batch's next positions."""
-    agents, grid, span, c, tick = job
+    """Plan the next positions for this batch of agents."""
+    agents, grid, span, settings, tick = job
     moved = []
     for i in range(*span):
         x, y, kind = agents[i]
@@ -76,7 +76,7 @@ def move_batch(job):
             radius = 4 if kind == HUMAN else 7
             target = min(nearby(agents, grid, i, radius, 1-kind), default=-1,
                          key=lambda j: ((agents[j][0]-x)**2 + (agents[j][1]-y)**2, j))
-            rng = random.Random(c.seed + 2*(tick*len(agents)+i))
+            rng = random.Random(settings.seed + 2*(tick*len(agents)+i))
             if target != -1 and rng.random() < 0.80:
                 tx, ty, _ = agents[target]
                 direction = -1 if kind == HUMAN else 1
@@ -85,24 +85,24 @@ def move_batch(job):
             else:
                 dx, dy = rng.choice(MOVES)
                 x, y = x+dx, y+dy
-        moved.append((max(0, min(c.width-1, x)), max(0, min(c.height-1, y)), kind))
+        moved.append((max(0, min(settings.width-1, x)), max(0, min(settings.height-1, y)), kind))
     return moved
 
 
 def encounter_batch(job):
-    """Propose encounters using the same unchanged population snapshot."""
-    agents, grid, span, c, tick = job
+    """Plan encounters before changing anyone's kind."""
+    agents, grid, span, settings, tick = job
     proposals = []
     for human in range(*span):
         if agents[human][2] != HUMAN:
             continue
         contacts = sorted(nearby(agents, grid, human, 1, ZOMBIE))
         if contacts:
-            rng = random.Random(c.seed + 2*(tick*len(agents)+human) + 1)
+            rng = random.Random(settings.seed + 2*(tick*len(agents)+human) + 1)
             zombie = rng.choice(contacts)
-            if rng.random() < c.defense:
+            if rng.random() < settings.defense:
                 proposals.append((human, zombie, "defense"))
-            elif rng.random() < c.infection:
+            elif rng.random() < settings.infection:
                 proposals.append((human, zombie, "infection"))
     return proposals
 

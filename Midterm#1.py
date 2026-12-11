@@ -1,51 +1,33 @@
 #!/usr/bin/env python3
-"""Midterm #1: separating zombie simulation rules from state storage.
+"""Midterm #1: keep simulation rules separate from saved state.
 
-DESIGN AND JUSTIFICATION
-The simulation needs a current state, regardless of where that state is kept.
-State is an immutable snapshot: agents are (x, y, kind) tuples, Config holds
-the environment and run settings, and tick records the current simulation time.
-Population counts and the outcome are calculated from that snapshot.
+State holds the settings, tick, and agents in a frozen snapshot. StateStore
+provides load() and save(). MemoryStore keeps that snapshot in memory;
+SQLiteStore saves it as JSON in one database row after every tick.
 
-StateStore is the common interface. Its load() returns the latest complete
-snapshot, or None before initialization. Its save() replaces the complete
-snapshot. A save must either succeed completely or leave the old state intact.
-Snapshots must remain unchanged after saving or loading. Frozen dataclasses
-and nested tuples enforce this rule for states produced by this program.
+Simulation receives a store in its constructor. This is dependency injection:
+the caller chooses storage, and Simulation uses the shared interface. It is
+also dependency inversion because the rules depend on StateStore rather than
+a particular database class. SQL, JSON, and connections stay in SQLiteStore.
+Changing stores leaves movement and encounters unchanged.
 
-MemoryStore keeps the snapshot in a Python object. SQLiteStore keeps it in a
-SQLite database, encoded as JSON in one checkpoint row. The database stores
-the LIVE state after every tick, rather than just logging the final result.
-JSON conversion, SQL, transactions, and connection handling belong entirely
-to SQLiteStore. A SQLite transaction replaces the whole checkpoint atomically.
+Snapshots use frozen dataclasses and tuples so later ticks cannot change an
+older state. A SQLite transaction replaces the complete checkpoint at once.
+The saved seed, settings, agents, and tick are enough to resume a run because
+random choices depend on the seed, tick, and agent ID.
 
-Simulation receives a StateStore through its constructor (dependency injection).
-It depends on that interface, rather than either concrete storage class
-(dependency inversion). Each step loads a snapshot, applies the same movement
-and encounter rules, and saves the next snapshot. No storage-specific condition,
-SQL statement, or serialization code appears in Simulation. Changing backends
-changes the object supplied by main(), without changing the simulation rules.
-The storage classes never decide movement, infection, defense, or stopping.
+The demo compares every state between stores, then reopens the database and
+checks that the resumed run matches. One store holds one run. Starting again
+replaces its checkpoint; --resume continues it. Full snapshots cost O(agents)
+per load/save. This version has one writer; multiple writers would need a
+revision check or a lock around loading, computing, and saving together.
 
-The seed, settings, positions, agent kinds, and tick are all saved. Random choices
-use the seed, tick, and agent ID, so a resumed run needs no hidden RNG state.
-The demo compares EVERY snapshot across backends, then closes and reopens the
-database to verify continuation. This checks more than matching final counts.
+python3 'Midterm#1.py'
+python3 'Midterm#1.py' --test
+python3 'Midterm#1.py' --storage sqlite --pause-at 10
+python3 'Midterm#1.py' --storage sqlite --resume
 
-This is a single-writer design with one current run per store. Starting a new
-SQLite run replaces its checkpoint; --resume continues it. Memory is temporary;
-SQLite survives process exit. Full snapshots and JSON keep the design small,
-but cost O(number of agents) per load/save. Large deployments could implement
-StateStore with another layout. Multiple writers would also need a revision
-check or locking across the complete load/compute/save operation; a transaction
-on save alone does not prevent two writers from overwriting each other's work.
-
-Run both backends: python3 'Midterm#1.py'
-Run checks:        python3 'Midterm#1.py' --test
-Save partway:      python3 'Midterm#1.py' --storage sqlite --pause-at 10
-Continue:          python3 'Midterm#1.py' --storage sqlite --resume
-Uses Python 3.10+ and the standard library. All agents act automatically.
-"""
+Python 3.10+, standard library only. All agents act automatically."""
 
 import argparse
 from abc import ABC, abstractmethod
@@ -104,7 +86,7 @@ class State:
 
 
 class StateStore(ABC):
-    """Read and atomically replace one complete, immutable live snapshot."""
+    """Load or save the complete state without changing older snapshots."""
 
     @abstractmethod
     def load(self) -> State | None:
@@ -127,7 +109,7 @@ class MemoryStore(StateStore):
 
 
 class SQLiteStore(StateStore):
-    """One durable checkpoint; each operation closes its database connection."""
+    """Save one checkpoint and close the connection after each operation."""
 
     def __init__(self, path):
         self.path = Path(path)
@@ -171,7 +153,7 @@ def nearby(agents, grid, i, radius, enemy):
 
 
 class Simulation:
-    """Autonomous outbreak rules; the store owns all retained live state."""
+    """Run the outbreak using the supplied store for every saved state."""
 
     def __init__(self, store: StateStore):
         self.store = store
@@ -194,14 +176,14 @@ class Simulation:
         state = self.current()
         if state.status() != "Running":
             return state
-        c, agents, tick = state.config, state.agents, state.tick + 1
+        settings, agents, tick = state.config, state.agents, state.tick + 1
         grid, moved = build_grid(agents), []
         for i, (x, y, kind) in enumerate(agents):
             if kind != REMOVED:
                 radius = 4 if kind == HUMAN else 7
                 target = min(nearby(agents, grid, i, radius, 1-kind), default=-1,
                              key=lambda j: ((agents[j][0]-x)**2 + (agents[j][1]-y)**2, j))
-                rng = random.Random(c.seed + 2*(tick*len(agents)+i))
+                rng = random.Random(settings.seed + 2*(tick*len(agents)+i))
                 if target != -1 and rng.random() < 0.80:
                     tx, ty, _ = agents[target]
                     direction = -1 if kind == HUMAN else 1
@@ -210,7 +192,7 @@ class Simulation:
                 else:
                     dx, dy = rng.choice(MOVES)
                     x, y = x+dx, y+dy
-            moved.append((max(0, min(c.width-1, x)), max(0, min(c.height-1, y)), kind))
+            moved.append((max(0, min(settings.width-1, x)), max(0, min(settings.height-1, y)), kind))
 
         grid, proposals = build_grid(moved), []
         for human, (_, _, kind) in enumerate(moved):
@@ -218,19 +200,19 @@ class Simulation:
                 continue
             contacts = sorted(nearby(moved, grid, human, 1, ZOMBIE))
             if contacts:
-                rng = random.Random(c.seed + 2*(tick*len(agents)+human) + 1)
+                rng = random.Random(settings.seed + 2*(tick*len(agents)+human) + 1)
                 zombie = rng.choice(contacts)
-                if rng.random() < c.defense:
+                if rng.random() < settings.defense:
                     proposals.append((human, zombie, REMOVED))
-                elif rng.random() < c.infection:
+                elif rng.random() < settings.infection:
                     proposals.append((human, zombie, ZOMBIE))
-        random.Random(c.seed + tick).shuffle(proposals)
+        random.Random(settings.seed + tick).shuffle(proposals)
         for human, zombie, result in proposals:
             if moved[human][2] == HUMAN and moved[zombie][2] == ZOMBIE:
                 target = zombie if result == REMOVED else human
                 x, y, _ = moved[target]
                 moved[target] = (x, y, result)
-        updated = State(c, tuple(moved), tick)
+        updated = State(settings, tuple(moved), tick)
         self.store.save(updated)
         return updated
 
@@ -308,7 +290,7 @@ def run_checks():
             except ValueError:
                 continue
             raise AssertionError(f"Invalid settings accepted: {changes}")
-    print("All checks passed: complete-state equivalence for 3 seeds, durable resume, "
+    print("All checks passed: matching states for 3 seeds, continuing saved runs, "
           "backend switching, snapshots, encounters, stopping, and validation.")
 
 
