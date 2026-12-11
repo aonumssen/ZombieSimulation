@@ -1,0 +1,313 @@
+{
+  "python": "3.15.0 (v3.15.0:d220409a13b, Oct  9 2026, 08:17:44) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "source_sha256": "3b54423175c35f43b35799019e196f05e129fbb7a6a9193cf8483daf20965bcd",
+  "description": "Four paired outbreaks. The cleanup preserved every recorded action, event, and outcome.",
+  "runs": [
+    {
+      "settings": {
+        "humans": 190,
+        "zombies": 10,
+        "ticks": 300,
+        "width": 28,
+        "height": 28,
+        "infection": 0.763,
+        "defense": 0.1,
+        "seed": 0,
+        "workers": 1,
+        "fighter_fraction": 0.2,
+        "doctor_fraction": 0.1,
+        "fighter_defense": 0.2,
+        "decision_mode": "basic"
+      },
+      "status": "Overrun",
+      "end_tick": 123,
+      "humans": 0,
+      "zombies": 89,
+      "removed": 111,
+      "actions": {
+        "attack": 666,
+        "retreat": 3862,
+        "treat": 638,
+        "wander": 8643
+      },
+      "events": {
+        "defense": 73,
+        "fight": 38,
+        "heal": 113,
+        "infection": 190,
+        "injury": 454
+      },
+      "digest": "4b33e951aa735437fb1e529e5c18bfaa66335b77016f50e094326ed55d23cc1d",
+      "trace_digest": "b4b4ad2943b8842c34ea2e5281b0e745855b4ecab397d63cb21f92df08b733a9"
+    },
+    {
+      "settings": {
+        "humans": 190,
+        "zombies": 10,
+        "ticks": 300,
+        "width": 28,
+        "height": 28,
+        "infection": 0.763,
+        "defense": 0.1,
+        "seed": 0,
+        "workers": 1,
+        "fighter_fraction": 0.2,
+        "doctor_fraction": 0.1,
+        "fighter_defense": 0.2,
+        "decision_mode": "adaptive"
+      },
+      "status": "Overrun",
+      "end_tick": 124,
+      "humans": 0,
+      "zombies": 119,
+      "removed": 81,
+      "actions": {
+        "attack": 511,
+        "follow_fighter": 7194,
+        "join_group": 60,
+        "protect": 746,
+        "retreat": 4734,
+        "seek_doctor": 188,
+        "treat": 510
+      },
+      "events": {
+        "defense": 57,
+        "fight": 24,
+        "heal": 175,
+        "infection": 190,
+        "injury": 494
+      },
+      "digest": "ed5084061d4a60e202ba2d43de890522f297564ae6127f7fb22f604e16f666ec",
+      "trace_digest": "f1de73fa2cf6d60a3c0f07bcef1864d49897fbf4285d0bb2ae8cefc50105d2d2"
+    },
+    {
+      "settings": {
+        "humans": 190,
+        "zombies": 10,
+        "ticks": 300,
+        "width": 28,
+        "height": 28,
+        "infection": 0.819,
+        "defense": 0.1,
+        "seed": 1,
+        "workers": 1,
+        "fighter_fraction": 0.2,
+        "doctor_fraction": 0.1,
+        "fighter_defense": 0.2,
+        "decision_mode": "basic"
+      },
+      "status": "Overrun",
+      "end_tick": 120,
+      "humans": 0,
+      "zombies": 117,
+      "removed": 83,
+      "actions": {
+        "attack": 505,
+        "retreat": 2855,
+        "treat": 388,
+        "wander": 7591
+      },
+      "events": {
+        "defense": 49,
+        "fight": 34,
+        "heal": 83,
+        "infection": 190,
+        "injury": 436
+      },
+      "digest": "2cd6f04c8e0696c10bf4ed6ac933c166e1c85fe84321be8e525c3914896ca8b3",
+      "trace_digest": "6be99231b13178d4944409c9ddb04e08ee28fe24f6e271d1efa8fb3efd0030c7"
+    },
+    {
+      "settings": {
+        "humans": 190,
+        "zombies": 10,
+        "ticks": 300,
+        "width": 28,
+        "height": 28,
+        "infection": 0.819,
+        "defense": 0.1,
+        "seed": 1,
+        "workers": 1,
+        "fighter_fraction": 0.2,
+        "doctor_fraction": 0.1,
+        "fighter_defense": 0.2,
+        "decision_mode": "adaptive"
+      },
+      "status": "Contained",
+      "end_tick": 49,
+      "humans": 165,
+      "zombies": 0,
+      "removed": 35,
+      "actions": {
+        "attack": 438,
+        "follow_fighter": 5342,
+        "join_group": 11,
+        "protect": 801,
+        "retreat": 1268,
+        "seek_doctor": 120,
+        "treat": 575
+      },
+      "events": {
+        "defense": 18,
+        "fight": 17,
+        "heal": 129,
+        "infection": 25,
+        "injury": 139
+      },
+      "digest": "43afcd1861954324cab471c33b3ae668f36ca6e2a193da45c270eb862bda15c2",
+      "trace_digest": "a4d408723700f41c491a37ed04cbb2b61ad7069fd0b14fd6fae1c7fd4551e0be"
+    },
+    {
+      "settings": {
+        "humans": 190,
+        "zombies": 10,
+        "ticks": 300,
+        "width": 28,
+        "height": 28,
+        "infection": 0.562,
+        "defense": 0.1,
+        "seed": 2,
+        "workers": 1,
+        "fighter_fraction": 0.2,
+        "doctor_fraction": 0.1,
+        "fighter_defense": 0.2,
+        "decision_mode": "basic"
+      },
+      "status": "Contained",
+      "end_tick": 27,
+      "humans": 181,
+      "zombies": 0,
+      "removed": 19,
+      "actions": {
+        "attack": 247,
+        "retreat": 355,
+        "treat": 239,
+        "wander": 4194
+      },
+      "events": {
+        "defense": 5,
+        "fight": 14,
+        "heal": 54,
+        "infection": 9,
+        "injury": 58
+      },
+      "digest": "2a2ae4ef94bdf6cd871592bec20fcf0ce1c51a5ec83c4dbe9e0180adb5bfd7c9",
+      "trace_digest": "694691a5b63aef4b2127ce37455a3d9cd70b0747632aa56cd3e0ba986d393271"
+    },
+    {
+      "settings": {
+        "humans": 190,
+        "zombies": 10,
+        "ticks": 300,
+        "width": 28,
+        "height": 28,
+        "infection": 0.562,
+        "defense": 0.1,
+        "seed": 2,
+        "workers": 1,
+        "fighter_fraction": 0.2,
+        "doctor_fraction": 0.1,
+        "fighter_defense": 0.2,
+        "decision_mode": "adaptive"
+      },
+      "status": "Contained",
+      "end_tick": 21,
+      "humans": 186,
+      "zombies": 0,
+      "removed": 14,
+      "actions": {
+        "attack": 233,
+        "follow_fighter": 2591,
+        "protect": 472,
+        "retreat": 433,
+        "seek_doctor": 62,
+        "treat": 147
+      },
+      "events": {
+        "defense": 5,
+        "fight": 9,
+        "heal": 54,
+        "infection": 4,
+        "injury": 41
+      },
+      "digest": "3c457b097e4b469eee790f2d7f3b7c1055a55f4544e0feb8322a15f5268d3928",
+      "trace_digest": "621c610c54e43ef5ee6c72503bc7fc80d9968898364497d1fd7f3bd855306876"
+    },
+    {
+      "settings": {
+        "humans": 190,
+        "zombies": 10,
+        "ticks": 300,
+        "width": 28,
+        "height": 28,
+        "infection": 0.668,
+        "defense": 0.1,
+        "seed": 3,
+        "workers": 1,
+        "fighter_fraction": 0.2,
+        "doctor_fraction": 0.1,
+        "fighter_defense": 0.2,
+        "decision_mode": "basic"
+      },
+      "status": "Contained",
+      "end_tick": 73,
+      "humans": 162,
+      "zombies": 0,
+      "removed": 38,
+      "actions": {
+        "attack": 410,
+        "retreat": 546,
+        "treat": 332,
+        "wander": 11245
+      },
+      "events": {
+        "defense": 8,
+        "fight": 30,
+        "heal": 94,
+        "infection": 28,
+        "injury": 126
+      },
+      "digest": "8370998171d8a7e33b71b28fb5e3deac679b6c4cd2d9e3458adbf75601a0fb9e",
+      "trace_digest": "18c32e5772625e7fc5be7b3e66bc4926cafbcce7b0d9aae4e0b5bc64192fc9f3"
+    },
+    {
+      "settings": {
+        "humans": 190,
+        "zombies": 10,
+        "ticks": 300,
+        "width": 28,
+        "height": 28,
+        "infection": 0.668,
+        "defense": 0.1,
+        "seed": 3,
+        "workers": 1,
+        "fighter_fraction": 0.2,
+        "doctor_fraction": 0.1,
+        "fighter_defense": 0.2,
+        "decision_mode": "adaptive"
+      },
+      "status": "Contained",
+      "end_tick": 15,
+      "humans": 185,
+      "zombies": 0,
+      "removed": 15,
+      "actions": {
+        "attack": 202,
+        "follow_fighter": 1824,
+        "protect": 299,
+        "retreat": 297,
+        "seek_doctor": 44,
+        "treat": 148
+      },
+      "events": {
+        "defense": 5,
+        "fight": 10,
+        "heal": 47,
+        "infection": 5,
+        "injury": 46
+      },
+      "digest": "74ddc060e319624c69f71b544fe93098aaff7627225eb9f0b655371446201956",
+      "trace_digest": "54c1fd56b65ee60872be2e33d93412e0cae898a06aafd8b1a1c2b61fc50cbbe7"
+    }
+  ]
+}

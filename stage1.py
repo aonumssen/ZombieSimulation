@@ -13,6 +13,7 @@ MOVES = [(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1)]
 
 @dataclass
 class Agent:
+    """One agent's position and current kind."""
     x: int
     y: int
     kind: str
@@ -35,8 +36,10 @@ class Simulation:
         self.history = [self.counts()]
 
     def counts(self):
-        return {"tick": self.tick, **{kind: sum(a.kind == kind for a in self.agents)
-                                    for kind in COLORS}}
+        counts = dict(tick=self.tick, human=0, zombie=0, removed=0)
+        for agent in self.agents:
+            counts[agent.kind] += 1
+        return counts
 
     @property
     def status(self):

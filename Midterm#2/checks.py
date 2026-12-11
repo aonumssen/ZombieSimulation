@@ -1,4 +1,4 @@
-"""Behavioral oracles for Midterm #2. Keep fixed while repairing candidates."""
+"""Twelve small checks applied to every candidate simulation."""
 import copy
 import random
 
@@ -7,9 +7,9 @@ def check_candidate(candidate, ontology):
     results = []
 
     def run(agents, *, infection=1, defense=0, moving=False, seed=1):
-        o = copy.deepcopy(ontology)
-        o["parameters"].update(infection=infection, defense=defense, width=8, height=8)
-        return candidate(agents, o, random.Random(seed), moving)
+        rules = copy.deepcopy(ontology)
+        rules["parameters"].update(infection=infection, defense=defense, width=8, height=8)
+        return candidate(agents, rules, random.Random(seed), moving)
 
     def check(test_id, description, test):
         try:

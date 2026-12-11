@@ -1,54 +1,48 @@
 #!/usr/bin/env python3
-"""Stage 3: automatic zombie simulation with parallel event processing.
+"""Stage 3: process movement and encounters in parallel.
 
-Run: python3 stage3.py
-Test: python3 stage3.py --test
-Experiments: python3 stage3.py --benchmark --ticks 30
-Explanation and proposal: python3 stage3.py --explain
-Requires Python 3.10+ and only the standard library.
+python3 stage3.py
+python3 stage3.py --test
+python3 stage3.py --benchmark --ticks 30
+python3 stage3.py --explain
 
-Design: divide agent IDs into batches. Workers read the same spatial grid,
-plan movement, then wait before all positions change together. Rebuild the
-grid and calculate encounters in parallel. Each human proposes at most once.
-Shuffle proposals with a fixed seed and group them by zombie. Different
-groups share no agents, so workers can resolve them independently. A defense
-stops later encounters with that zombie. The parent commits accepted events
-in their original priority order. Newly infected humans act next tick.
-Separate processes, batching, snapshots, and barriers prevent update races.
-Random streams depend on seed, tick, and agent ID, so worker counts produce
-the same results. The one-process reference resolves all proposals directly.
-Grid searches examine local opponents, although dense clusters can be costly.
-Copying snapshots, barriers, and serial commits limit speedup.
+Workers plan movement from the same grid. Once all moves are applied, they
+plan encounters. Each human proposes at most once. The proposals are shuffled
+with a seed and grouped by zombie. These groups share no agents, so workers
+can resolve them separately. A successful defense stops that zombie's later
+encounters. The parent applies accepted events in their original order.
+New zombies become active on the next tick.
+
+Separate processes do the computation. Batches reduce overhead, snapshots
+keep workers on the same state, and waiting between phases avoids update
+races. Random choices use seed, tick, and agent ID, so changing the worker
+count leaves results unchanged. One worker is the sequential reference.
+Copying data, crowded cells, and serial updates can limit the speedup.
 Reference: https://docs.python.org/3/library/concurrent.futures.html
 
-Formal proposal: parallel computing and mathematical modeling.
-Problem: determine when parallel event processing saves time without changing
-outcomes, and study how defense probability affects survival in this model.
-Hypothesis: larger populations benefit more from multiple processes.
-Week 1: test conflict handling, boundaries, and serial/parallel equivalence.
-Week 2: run 1,000/10,000/50,000 agents for 30 ticks with 1/2/4 processes and
-seeds 42-44. Rotate process order, keep 5% initial zombies and area about 4*N,
-and compare median wall time, speedup, and final-state/event-trace hashes.
-Week 3 (future work): repeat at densities 1 and 4 agents per cell, then test
-defense .10/.25/.50 at infection .55, 10,000 agents, and 100 ticks with 20
-paired seeds. Keep movement and starting populations fixed. Report means,
-standard deviations, paired bootstrap 95% intervals for survivor differences,
-and containment frequency; report unfinished containment times separately.
-Success means identical states/traces across process counts, conserved total
-population, and reproducible measurements. Submit code, test output, and raw
-experiment records. This fictional model is not a real outbreak forecast.
+Study proposal: parallel computing and mathematical modeling.
+Question: when does parallel event processing save time without changing
+results, and how does defense chance affect survival?
+Week 1: check conflicts, bounds, and matching serial/parallel results.
+Week 2: compare 1/2/4 workers at 1,000/10,000/50,000 agents for 30 ticks,
+using seeds 42-44, 5% zombies, and area about 4*N. Rotate worker order.
+Report median wall time, speedup, and state/event hashes.
+Week 3 (planned): test densities of 1 and 4 agents per cell, then defense
+.10/.25/.50 at infection .55, 10,000 agents, 100 ticks, and 20 paired seeds.
+Report means, standard deviations, paired bootstrap 95% intervals, human-win
+rates, and unresolved runs. Success requires matching hashes, conserved
+population, and saved settings and results.
 
-Recorded results for this simplified version:
-27 runs of 30 ticks on macOS 26.1 arm64, Python 3.15.0, 8 logical CPUs.
-Median seconds (1, 2, 4 processes) and four-process speedup:
- 1,000 agents:  0.365,  0.311, 0.236; 1.54x
-10,000 agents:  4.196,  2.406, 1.513; 2.77x
-50,000 agents: 24.810, 13.522, 8.729; 2.84x
-All final-state and population/event-trace hashes matched across process
-counts for every seed/population pair. Four processes were fastest here;
-other machines and densities may differ. The benchmark writes all raw
-trials, settings, hashes, and timings to stage3_results/runs.json.
-"""
+Recorded 30-tick results: 27 runs, macOS 26.1 arm64, Python 3.15.0, 8 CPUs.
+Median seconds for 1/2/4 workers; four-worker speedup:
+ 1,000 agents:  0.365 /  0.311 / 0.236; 1.54x
+10,000 agents:  4.196 /  2.406 / 1.513; 2.77x
+50,000 agents: 24.810 / 13.522 / 8.729; 2.84x
+State and event hashes matched for every seed and population across workers.
+These timings belong to the recorded version and machine. Raw results are
+in stage3_results/runs.json. The model is fictional.
+
+Python 3.10+, standard library only."""
 
 import argparse
 import hashlib
@@ -113,8 +107,8 @@ def nearby(agents, grid, i, radius, enemy):
 
 
 def move_batch(job):
-    """Find nearby opponents and calculate this batch's next positions."""
-    agents, grid, span, c, tick = job
+    """Plan the next positions for this batch of agents."""
+    agents, grid, span, settings, tick = job
     moved = []
     for i in range(*span):
         x, y, kind = agents[i]
@@ -122,7 +116,7 @@ def move_batch(job):
             radius = 4 if kind == HUMAN else 7
             target = min(nearby(agents, grid, i, radius, 1-kind), default=-1,
                          key=lambda j: ((agents[j][0]-x)**2 + (agents[j][1]-y)**2, j))
-            rng = random.Random(c.seed + 2*(tick*len(agents)+i))
+            rng = random.Random(settings.seed + 2*(tick*len(agents)+i))
             if target != -1 and rng.random() < 0.80:
                 tx, ty, _ = agents[target]
                 direction = -1 if kind == HUMAN else 1
@@ -131,30 +125,30 @@ def move_batch(job):
             else:
                 dx, dy = rng.choice(MOVES)
                 x, y = x+dx, y+dy
-        moved.append((max(0, min(c.width-1, x)), max(0, min(c.height-1, y)), kind))
+        moved.append((max(0, min(settings.width-1, x)), max(0, min(settings.height-1, y)), kind))
     return moved
 
 
 def encounter_batch(job):
-    """Propose encounters using the same unchanged population snapshot."""
-    agents, grid, span, c, tick = job
+    """Plan encounters before changing anyone's kind."""
+    agents, grid, span, settings, tick = job
     proposals = []
     for human in range(*span):
         if agents[human][2] != HUMAN:
             continue
         contacts = sorted(nearby(agents, grid, human, 1, ZOMBIE))
         if contacts:
-            rng = random.Random(c.seed + 2*(tick*len(agents)+human) + 1)
+            rng = random.Random(settings.seed + 2*(tick*len(agents)+human) + 1)
             zombie = rng.choice(contacts)
-            if rng.random() < c.defense:
+            if rng.random() < settings.defense:
                 proposals.append((human, zombie, "defense"))
-            elif rng.random() < c.infection:
+            elif rng.random() < settings.infection:
                 proposals.append((human, zombie, "infection"))
     return proposals
 
 
 def resolve_group_batch(groups):
-    """Groups have disjoint agents; stop a group's zombie at its first defense."""
+    """Resolve each independent group until its zombie is removed."""
     accepted = []
     for group in groups:
         for ranked_event in group:
@@ -165,7 +159,7 @@ def resolve_group_batch(groups):
 
 
 def resolve_events(agents, proposals, seed, tick, pool=None, workers=1):
-    # Canonical order makes random priority independent of batch completion.
+    # Sort first so worker completion order cannot change the shuffle.
     proposals = sorted(proposals)
     random.Random(seed + tick).shuffle(proposals)
     if pool:
@@ -259,9 +253,9 @@ def benchmark(config):
             order = [1, 2, 4]
             order = order[trial:] + order[:trial]
             for workers in order:
-                c = replace(config, humans=population * 19 // 20, zombies=population // 20,
+                settings = replace(config, humans=population * 19 // 20, zombies=population // 20,
                             width=side, height=side, workers=workers, seed=config.seed + trial)
-                result = run_simulation(c, quiet=True)
+                result = run_simulation(settings, quiet=True)
                 signature = (result["digest"], result["trace_digest"])
                 if reference is not None and signature != reference:
                     raise AssertionError("Serial and parallel results differ.")
@@ -291,10 +285,10 @@ def run_checks():
             actual = resolve_events(parallel, proposals, seed, 1, pool, 4)
             assert (serial, expected) == (parallel, actual)
     for seed in (7, 42, 99):
-        c = Config(humans=180, zombies=20, ticks=15, width=28, height=28, seed=seed, workers=1)
-        reference = run_simulation(c, quiet=True)
+        settings = Config(humans=180, zombies=20, ticks=15, width=28, height=28, seed=seed, workers=1)
+        reference = run_simulation(settings, quiet=True)
         for workers in (2, 4):
-            result = run_simulation(replace(c, workers=workers), quiet=True)
+            result = run_simulation(replace(settings, workers=workers), quiet=True)
             assert (result["digest"], result["trace_digest"]) == (reference["digest"], reference["trace_digest"])
             assert result["human"] + result["zombie"] + result["removed"] == 200
     for defense, infection, expected in ((1, 1, (2, 0, 1)), (0, 1, (0, 3, 0)), (0, 0, (2, 1, 0))):

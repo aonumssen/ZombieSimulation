@@ -1,22 +1,22 @@
-# Midterm#2 - AI use and development record
+# Midterm #2: AI use and development record
 
-The user supplied the assignment image and the name Midterm#2. ChatGPT acted as the development assistant during this session: it read the current project, designed the ontology and controls, authored the code and prompts, interpreted local execution feedback, and prepared the report. No separate model API, paid-model experiment, or external AI conversation was used. The exact backend model version is not independently recorded by this project.
+The user supplied the assignment and the name Midterm#2. ChatGPT helped read the project, define the ontology, write code and prompts, review execution feedback, and prepare the report in one session. No separate AI API or outside model conversation was used. The project did not independently record the backend model version.
 
-`PROMPTS.md` preserves the supplied task and explicit checkpoint instructions for reproduction. P1-P8 describe the work performed in this single session. They are reusable prompts, not a verbatim log of separate user/model message exchanges. The generated files themselves are the concrete AI-assisted outputs.
+PROMPTS.md contains the supplied task and reusable checkpoint prompts. P1-P8 describe the work; they are not transcripts of eight separate conversations. The saved files are the outputs of that assisted work.
 
-| Checkpoint | Output | Observed outcome |
+| Checkpoint | Saved evidence | Result |
 |---|---|---|
-| Scope and vocabulary | R1-R9 in the report; ontology classes, relations, axioms, and questions | Preserved automatic simulation behavior from the current project |
-| Ontology draft | `ontology_v0.json` | Rejected because infection incorrectly produced removed |
-| Ontology repair | `ontology_v1.json` | Required transition definitions validated |
-| Code and oracle | `Midterm#2.py`, original `intermediate/checks_v0.py` | First gate run rejected the correct candidate on T8 |
-| Feedback review | `intermediate/initial_gate.txt`, final `checks.py` | Corrected T8's random seed; simulation rule stayed the same |
-| Candidate validation | `results/pipeline.json` | Faulty baseline 6/12; correct v1 12/12 |
-| Change control | `ontology_v2.json`, `stale` and `advance` functions | Stale candidate 10/12; correct v2 12/12 |
-| Scenario evidence | Eight `results/v*_seed*.json` files | Every executed tick passed the runtime checks |
+| Requirements and ontology | R1-R9, classes, relationships, rules, and questions | Automatic simulation rules were defined |
+| Invalid draft | ontology_v0.json | Rejected: infection produced removed |
+| Corrected draft | ontology_v1.json | Required transitions passed |
+| First code and tests | Midterm#2.py and intermediate/checks_v0.py | Correct code failed the original T8 fixture |
+| Feedback review | intermediate/initial_gate.txt and checks.py | T8's seed was corrected; the simulation rule stayed the same |
+| Candidate checks | results/pipeline.json | Faulty baseline passed 6/12; corrected v1 passed 12/12 |
+| Changed contact rule | ontology_v2.json, stale, and advance | Old-radius code passed 10/12; corrected v2 passed 12/12 |
+| Full runs | Eight results/v*_seed*.json files | Every executed tick passed runtime checks |
 
-The first T8 fixture used seed 1 but expected both agents to choose directed movement. Python's `Random(1)` starts with about 0.134 and 0.847. The model chooses directed movement only below 0.8, so the second agent was allowed to wander. The expectation was wrong for that seed. Seed 3 starts with about 0.238 and 0.544, so both agents choose directed movement. T8 now requests seed 3 explicitly. The original file and failed console output are retained. This was a test-fixture repair based on evidence, not a simulation change or a weakened rule.
+T8 originally used seed 1 but expected both agents to choose directed movement. Random(1) starts near 0.134 and 0.847. The second draw exceeds the 0.8 threshold, so wandering was valid. Seed 3 starts near 0.238 and 0.544, which matches the test's intended situation. T8 now uses seed 3. The original fixture and failed output remain in intermediate/.
 
-The `naive` and `stale` candidates are intentionally faulty controls authored in this session. They demonstrate that the gates detect selected defects. Their scores do not estimate the probability that an uncontrolled AI system would produce those defects. The rejected ontology draft is also deliberately constructed. There was no AI-access failure or model quota condition requiring a message to the instructor.
+The naive and stale functions, along with the bad ontology, were deliberately created examples. Their results show which defects the checks catch, not the failure rate of an uncontrolled AI model. No access failure or quota problem required contacting the instructor.
 
-Running the program repeats validation and simulation using the saved artifacts. It does not regenerate code with an AI model. A student can reuse P1-P8 in another accessible model and compare new artifacts against the same controls; that would be an additional experiment, not one claimed here.
+Replaying the program checks saved code and runs simulations. It does not ask a model to generate new code. Reusing the prompts in another model would be a separate experiment. The later repository cleanup shortened explanations and clarified names while preserving the original prompts' requirements, test history, and recorded outcomes.
