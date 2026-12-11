@@ -11,15 +11,15 @@ You need **Python 3.10 or newer** and a modern browser. There are no packages to
 Download this repository using **Code → Download ZIP**, unzip it, and open a terminal in the `ZombieSimulation-main` folder. Run:
 
 ```bash
-python3 run.py
+python3 stage1.py
 ```
 
-On Windows, use `py run.py` if `python3` is unavailable. The dashboard opens automatically at **http://127.0.0.1:8765**. Keep the terminal open while using it. Press **Ctrl+C** in the terminal to stop the server.
+On Windows, use `py stage1.py` if `python3` is unavailable. The dashboard opens automatically at **http://127.0.0.1:8765**. Keep the terminal open while using it. Press **Ctrl+C** in the terminal to stop the server.
 
 If the address is already in use:
 
 ```bash
-python3 run.py --port 8766
+python3 stage1.py --port 8766
 ```
 
 Choose **Start simulation** to observe automatic behavior. **Pause**, **Step +1**, and **Reset run** control observation. Settings take effect when you choose **Apply & reset**. **Export CSV** saves population counts from tick 0 through the current tick.
@@ -78,7 +78,7 @@ These are outcomes of a fictional model. The probabilities are modeling choices,
 
 | Assignment requirement | Where this project addresses it |
 |---|---|
-| Concrete, runnable prototype | `run.py` dashboard and `simulate.py` standalone experiment |
+| Concrete, runnable prototype | `stage1.py` dashboard and `simulate.py` standalone experiment |
 | Simple but nontrivial behavior | Autonomous pursuit and fleeing, delayed infection, defense, decay |
 | Varying human and/or zombie populations | Four population counters, time-series chart, CSV history |
 | Simulation | All agent movement and encounters are decided by the model |
@@ -90,7 +90,7 @@ The screenshot supplied for this stage does not specify a programming language, 
 | File or folder | Purpose |
 |---|---|
 | `simulation/model.py` | Agents, seeded randomness, spatial queries, and tick rules |
-| `run.py` | Local server and dashboard endpoints |
+| `stage1.py` | Local server and dashboard endpoints |
 | `web/` | Browser interface, map, chart, and observation controls |
 | `simulate.py` | Complete experiment with CSV, JSON, and HTML replay output |
 | `simulation/replay.py` | Self-contained replay exporter |

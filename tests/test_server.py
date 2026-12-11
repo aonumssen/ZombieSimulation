@@ -7,7 +7,7 @@ import json
 from types import SimpleNamespace
 import unittest
 
-from run import Handler
+from stage1 import Handler
 from simulation import Simulation
 
 

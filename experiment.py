@@ -7,7 +7,7 @@ from statistics import mean
 
 from simulation import Config, Simulation
 from simulate import SCENARIOS
-from run import csv_data
+from stage1 import csv_data
 
 ROOT = Path(__file__).resolve().parent
 
