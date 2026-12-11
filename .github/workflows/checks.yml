@@ -17,3 +17,5 @@ jobs:
       - run: python stage1.py --headless --defense 0.55
       - run: python stage2.py --test
       - run: python stage2.py --humans 950 --zombies 50 --width 64 --height 64 --ticks 30 --workers 2 --db output/ci.sqlite3
+      - run: python simulation.py --test
+      - run: python simulation.py --headless --humans 950 --zombies 50 --width 64 --height 64 --ticks 30 --workers 2 --db output/combined_ci.sqlite3
