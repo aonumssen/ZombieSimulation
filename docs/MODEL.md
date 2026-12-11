@@ -77,7 +77,7 @@ Containment means both the infected and zombie populations are zero. A run with 
 
 The population curves are outputs of individual movements and encounters. They are not preset animations or formulas that force the counts to change. Infection delays create a separate incubating population. Defense and decay reduce active zombies. The recorded experiments show that changing conditions can substantially change both timing and outcome.
 
-The implementation separates the Python model from its display. The same `Simulation` class powers the live dashboard, command-line experiments, saved replays, and tests. That keeps observations tied to the same rules.
+The entire implementation is in `stage1.py`. Its model, embedded browser display, experiment tools, replay exporter, and tests are organized within that single file. The same `Simulation` class powers every mode, keeping observations tied to the same rules. No separate Python modules or web files are needed.
 
 Spatial buckets reduce the amount of searching in ordinary sparse populations. They do not guarantee linear complexity: a dense cluster can still produce quadratic work. This stage runs sequentially and makes no claim of parallel speedup.
 
