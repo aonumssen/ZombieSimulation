@@ -1,0 +1,24 @@
+invalid_ontology: REJECT (0/0 checks)
+  R3/R4: infection must change human to zombie; defense removes zombie
+faulty_baseline: REJECT (6/12 checks)
+  T2: R4: certain defense removes the zombie and preserves the human
+  T3: R3/R4: zero probabilities produce no state change or event
+  T4: R6: newly infected agents cannot infect another human in the same tick
+  T5: R7: two defense proposals against one zombie commit only one event
+  T6: R5: removed agents stay fixed and generate no events
+  T7: R2: edge movement remains within the environment over 20 seeds
+repaired_v1: REJECT (11/12 checks)
+  T8: R2: a seeded human flees and a zombie pursues using the old positions
+stale_v2: REJECT (9/12 checks)
+  T4: R6: newly infected agents cannot infect another human in the same tick
+  T8: R2: a seeded human flees and a zombie pursues using the old positions
+  T9: R9: adjacent encounter obeys this ontology's contact radius
+repaired_v2: REJECT (11/12 checks)
+  T8: R2: a seeded human flees and a zombie pursues using the old positions
+Traceback (most recent call last):
+  File "/Users/anthony/Documents/ChatGPT/Zombie Simulation/Midterm#2/Midterm#2.py", line 252, in <module>
+    demos()
+    ~~~~~^^
+  File "/Users/anthony/Documents/ChatGPT/Zombie Simulation/Midterm#2/Midterm#2.py", line 216, in demos
+    raise RuntimeError("A demo gate produced an unexpected decision; release blocked")
+RuntimeError: A demo gate produced an unexpected decision; release blocked

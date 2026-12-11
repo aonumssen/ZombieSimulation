@@ -1,0 +1,1204 @@
+{
+  "seed": 45,
+  "ontology_version": 2,
+  "ontology_sha256": "25f9c18cc5b4fd848cd2cd96de34a3b98ed9ae833023d07697feb85d1f39635d",
+  "initial": [
+    [
+      0,
+      8,
+      6,
+      "human"
+    ],
+    [
+      1,
+      15,
+      4,
+      "human"
+    ],
+    [
+      2,
+      2,
+      4,
+      "human"
+    ],
+    [
+      3,
+      10,
+      0,
+      "human"
+    ],
+    [
+      4,
+      2,
+      7,
+      "human"
+    ],
+    [
+      5,
+      0,
+      1,
+      "human"
+    ],
+    [
+      6,
+      9,
+      1,
+      "human"
+    ],
+    [
+      7,
+      9,
+      11,
+      "human"
+    ],
+    [
+      8,
+      1,
+      9,
+      "human"
+    ],
+    [
+      9,
+      2,
+      2,
+      "human"
+    ],
+    [
+      10,
+      8,
+      11,
+      "human"
+    ],
+    [
+      11,
+      4,
+      3,
+      "human"
+    ],
+    [
+      12,
+      13,
+      1,
+      "human"
+    ],
+    [
+      13,
+      13,
+      2,
+      "human"
+    ],
+    [
+      14,
+      1,
+      0,
+      "human"
+    ],
+    [
+      15,
+      5,
+      5,
+      "human"
+    ],
+    [
+      16,
+      8,
+      5,
+      "human"
+    ],
+    [
+      17,
+      10,
+      1,
+      "human"
+    ],
+    [
+      18,
+      13,
+      1,
+      "human"
+    ],
+    [
+      19,
+      0,
+      5,
+      "human"
+    ],
+    [
+      20,
+      10,
+      6,
+      "human"
+    ],
+    [
+      21,
+      8,
+      9,
+      "human"
+    ],
+    [
+      22,
+      1,
+      7,
+      "human"
+    ],
+    [
+      23,
+      11,
+      3,
+      "human"
+    ],
+    [
+      24,
+      11,
+      2,
+      "human"
+    ],
+    [
+      25,
+      0,
+      3,
+      "human"
+    ],
+    [
+      26,
+      15,
+      11,
+      "human"
+    ],
+    [
+      27,
+      13,
+      4,
+      "human"
+    ],
+    [
+      28,
+      6,
+      6,
+      "human"
+    ],
+    [
+      29,
+      12,
+      6,
+      "human"
+    ],
+    [
+      30,
+      4,
+      9,
+      "human"
+    ],
+    [
+      31,
+      14,
+      8,
+      "human"
+    ],
+    [
+      32,
+      2,
+      8,
+      "human"
+    ],
+    [
+      33,
+      12,
+      0,
+      "human"
+    ],
+    [
+      34,
+      0,
+      9,
+      "human"
+    ],
+    [
+      35,
+      9,
+      5,
+      "human"
+    ],
+    [
+      36,
+      9,
+      2,
+      "human"
+    ],
+    [
+      37,
+      5,
+      0,
+      "human"
+    ],
+    [
+      38,
+      8,
+      0,
+      "human"
+    ],
+    [
+      39,
+      12,
+      1,
+      "human"
+    ],
+    [
+      40,
+      0,
+      9,
+      "zombie"
+    ],
+    [
+      41,
+      11,
+      9,
+      "zombie"
+    ],
+    [
+      42,
+      8,
+      7,
+      "zombie"
+    ],
+    [
+      43,
+      14,
+      3,
+      "zombie"
+    ],
+    [
+      44,
+      10,
+      4,
+      "zombie"
+    ],
+    [
+      45,
+      7,
+      10,
+      "zombie"
+    ],
+    [
+      46,
+      7,
+      7,
+      "zombie"
+    ],
+    [
+      47,
+      0,
+      2,
+      "zombie"
+    ],
+    [
+      48,
+      0,
+      9,
+      "zombie"
+    ],
+    [
+      49,
+      8,
+      7,
+      "zombie"
+    ]
+  ],
+  "final": [
+    [
+      0,
+      12,
+      3,
+      "zombie"
+    ],
+    [
+      1,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      2,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      3,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      4,
+      15,
+      1,
+      "zombie"
+    ],
+    [
+      5,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      6,
+      11,
+      2,
+      "zombie"
+    ],
+    [
+      7,
+      12,
+      6,
+      "zombie"
+    ],
+    [
+      8,
+      12,
+      4,
+      "zombie"
+    ],
+    [
+      9,
+      10,
+      6,
+      "removed"
+    ],
+    [
+      10,
+      10,
+      3,
+      "zombie"
+    ],
+    [
+      11,
+      0,
+      8,
+      "zombie"
+    ],
+    [
+      12,
+      15,
+      2,
+      "zombie"
+    ],
+    [
+      13,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      14,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      15,
+      15,
+      2,
+      "zombie"
+    ],
+    [
+      16,
+      15,
+      0,
+      "removed"
+    ],
+    [
+      17,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      18,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      19,
+      12,
+      5,
+      "zombie"
+    ],
+    [
+      20,
+      15,
+      0,
+      "removed"
+    ],
+    [
+      21,
+      7,
+      8,
+      "zombie"
+    ],
+    [
+      22,
+      14,
+      2,
+      "zombie"
+    ],
+    [
+      23,
+      13,
+      0,
+      "zombie"
+    ],
+    [
+      24,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      25,
+      15,
+      3,
+      "zombie"
+    ],
+    [
+      26,
+      15,
+      1,
+      "zombie"
+    ],
+    [
+      27,
+      15,
+      5,
+      "zombie"
+    ],
+    [
+      28,
+      15,
+      1,
+      "zombie"
+    ],
+    [
+      29,
+      15,
+      2,
+      "zombie"
+    ],
+    [
+      30,
+      7,
+      9,
+      "zombie"
+    ],
+    [
+      31,
+      10,
+      6,
+      "zombie"
+    ],
+    [
+      32,
+      9,
+      2,
+      "removed"
+    ],
+    [
+      33,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      34,
+      14,
+      1,
+      "zombie"
+    ],
+    [
+      35,
+      15,
+      1,
+      "zombie"
+    ],
+    [
+      36,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      37,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      38,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      39,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      40,
+      2,
+      11,
+      "zombie"
+    ],
+    [
+      41,
+      14,
+      0,
+      "zombie"
+    ],
+    [
+      42,
+      14,
+      0,
+      "zombie"
+    ],
+    [
+      43,
+      15,
+      4,
+      "zombie"
+    ],
+    [
+      44,
+      5,
+      4,
+      "removed"
+    ],
+    [
+      45,
+      8,
+      11,
+      "removed"
+    ],
+    [
+      46,
+      14,
+      2,
+      "zombie"
+    ],
+    [
+      47,
+      15,
+      0,
+      "zombie"
+    ],
+    [
+      48,
+      14,
+      2,
+      "zombie"
+    ],
+    [
+      49,
+      15,
+      2,
+      "zombie"
+    ]
+  ],
+  "trace": [
+    {
+      "tick": 0,
+      "counts": {
+        "human": 40,
+        "zombie": 10,
+        "removed": 0
+      },
+      "state_sha256": "1f922b2d03a382547420727542a4e526d764c04e3db6c49242c1eb8aa228b77e",
+      "status": "Running",
+      "events": [
+        [
+          "defense",
+          7,
+          45
+        ]
+      ]
+    },
+    {
+      "tick": 1,
+      "counts": {
+        "human": 40,
+        "zombie": 9,
+        "removed": 1
+      },
+      "state_sha256": "e2219e9bea8415bbea0614a3ddfa7cedcfcc70e640ce8735b8fd4844c03e3019",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          49,
+          35
+        ],
+        [
+          "infection",
+          48,
+          34
+        ],
+        [
+          "infection",
+          41,
+          10
+        ]
+      ]
+    },
+    {
+      "tick": 2,
+      "counts": {
+        "human": 37,
+        "zombie": 12,
+        "removed": 1
+      },
+      "state_sha256": "3046abd5832f0e8d6957f536048aac494e2e53fcb5a234c7da2d433079d9f62f",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          47,
+          5
+        ]
+      ]
+    },
+    {
+      "tick": 3,
+      "counts": {
+        "human": 36,
+        "zombie": 13,
+        "removed": 1
+      },
+      "state_sha256": "66ae07a4c43f1dbe4a46798b386d98ccfa4d7833b7445b6b5f45c4f2a74ce1ac",
+      "status": "Running",
+      "events": []
+    },
+    {
+      "tick": 4,
+      "counts": {
+        "human": 36,
+        "zombie": 13,
+        "removed": 1
+      },
+      "state_sha256": "55edcf0f5ec5c55d721f65449e1ebf6e32f6a190d3508c107ad1fc3613e349b3",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          44,
+          9
+        ],
+        [
+          "defense",
+          15,
+          44
+        ]
+      ]
+    },
+    {
+      "tick": 5,
+      "counts": {
+        "human": 35,
+        "zombie": 13,
+        "removed": 2
+      },
+      "state_sha256": "76c14e912a2ee51d336fe4abb402b59b0375225558e51714992f8386da060359",
+      "status": "Running",
+      "events": []
+    },
+    {
+      "tick": 6,
+      "counts": {
+        "human": 35,
+        "zombie": 13,
+        "removed": 2
+      },
+      "state_sha256": "14ba1764a62a8eaaddc1d65dafc7f7b163d0c813654ea2489696b071884dfec3",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          9,
+          32
+        ]
+      ]
+    },
+    {
+      "tick": 7,
+      "counts": {
+        "human": 34,
+        "zombie": 14,
+        "removed": 2
+      },
+      "state_sha256": "2d32595dbaef54623b4895f579c597ce619b197a5acc3897b97486d98359b87c",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          9,
+          15
+        ],
+        [
+          "infection",
+          41,
+          27
+        ],
+        [
+          "infection",
+          9,
+          11
+        ],
+        [
+          "infection",
+          43,
+          29
+        ],
+        [
+          "infection",
+          48,
+          19
+        ]
+      ]
+    },
+    {
+      "tick": 8,
+      "counts": {
+        "human": 29,
+        "zombie": 19,
+        "removed": 2
+      },
+      "state_sha256": "557d07a16833a833b32a595bb6dce4e126d8c7e1b5a9d00371dd795b76f8a5cb",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          9,
+          16
+        ],
+        [
+          "infection",
+          40,
+          25
+        ]
+      ]
+    },
+    {
+      "tick": 9,
+      "counts": {
+        "human": 27,
+        "zombie": 21,
+        "removed": 2
+      },
+      "state_sha256": "cf9a93b3e73b606055bf43b623c7b127aaebffb1e3e339a841bbb69194be0234",
+      "status": "Running",
+      "events": []
+    },
+    {
+      "tick": 10,
+      "counts": {
+        "human": 27,
+        "zombie": 21,
+        "removed": 2
+      },
+      "state_sha256": "10143b2fadc7b0cadb9fb624ee64215c3746323d21236625af88666ae89ab6ab",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          41,
+          0
+        ]
+      ]
+    },
+    {
+      "tick": 11,
+      "counts": {
+        "human": 26,
+        "zombie": 22,
+        "removed": 2
+      },
+      "state_sha256": "1cc2b09f586bf3f7a5444187822004509534544ec1de50bf8236885d152a3a0f",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "tick": 12,
+      "counts": {
+        "human": 25,
+        "zombie": 23,
+        "removed": 2
+      },
+      "state_sha256": "c8cc8ecbd5b2f394ac2b5c8396db9cba39f17765d18bafde967ee03337a7345f",
+      "status": "Running",
+      "events": []
+    },
+    {
+      "tick": 13,
+      "counts": {
+        "human": 25,
+        "zombie": 23,
+        "removed": 2
+      },
+      "state_sha256": "59f22378487b0ed5a937802d5643d2892fb363305db89b201b7b8f89ec712b02",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          10,
+          4
+        ]
+      ]
+    },
+    {
+      "tick": 14,
+      "counts": {
+        "human": 24,
+        "zombie": 24,
+        "removed": 2
+      },
+      "state_sha256": "981d834b5a35b3b967b41fb9ec5b6772b5d40eef17cc20f64b39533a6686e760",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          25,
+          7
+        ],
+        [
+          "infection",
+          9,
+          33
+        ]
+      ]
+    },
+    {
+      "tick": 15,
+      "counts": {
+        "human": 22,
+        "zombie": 26,
+        "removed": 2
+      },
+      "state_sha256": "2ee926e6e9aae764734215ea0710bdfc94e7ceb5bc29fab8e654c76cbd855371",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          9,
+          23
+        ],
+        [
+          "defense",
+          17,
+          32
+        ]
+      ]
+    },
+    {
+      "tick": 16,
+      "counts": {
+        "human": 21,
+        "zombie": 26,
+        "removed": 3
+      },
+      "state_sha256": "c29e23ef813fd3825d43fada920271a7c182b081e71dda31ef5b2bd218554c37",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          2,
+          17
+        ],
+        [
+          "infection",
+          49,
+          26
+        ]
+      ]
+    },
+    {
+      "tick": 17,
+      "counts": {
+        "human": 19,
+        "zombie": 28,
+        "removed": 3
+      },
+      "state_sha256": "4a81ed878134bfdc82d9becabe4d567d28b819a34df1d9d009ee07689099f331",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          49,
+          1
+        ],
+        [
+          "infection",
+          25,
+          8
+        ],
+        [
+          "infection",
+          48,
+          30
+        ]
+      ]
+    },
+    {
+      "tick": 18,
+      "counts": {
+        "human": 16,
+        "zombie": 31,
+        "removed": 3
+      },
+      "state_sha256": "402d58756fd1282b125bec70739c927c140e2e99199cac2f0a3a687407179f53",
+      "status": "Running",
+      "events": []
+    },
+    {
+      "tick": 19,
+      "counts": {
+        "human": 16,
+        "zombie": 31,
+        "removed": 3
+      },
+      "state_sha256": "299cbfd148be7e7ddc472db477f2096562ce47a6c0e3ad8f485db0bc053894ff",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          40,
+          21
+        ],
+        [
+          "infection",
+          29,
+          31
+        ]
+      ]
+    },
+    {
+      "tick": 20,
+      "counts": {
+        "human": 14,
+        "zombie": 33,
+        "removed": 3
+      },
+      "state_sha256": "2e29c21ea2b244aa1b83d630742ba0b13930a1c59bd02f874cacf5162621aada",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          10,
+          22
+        ]
+      ]
+    },
+    {
+      "tick": 21,
+      "counts": {
+        "human": 13,
+        "zombie": 34,
+        "removed": 3
+      },
+      "state_sha256": "dfe3a4c8a4159fd1a397dadcd1e650d554e498c7a6df8b3bc9b6235c520b0906",
+      "status": "Running",
+      "events": []
+    },
+    {
+      "tick": 22,
+      "counts": {
+        "human": 13,
+        "zombie": 34,
+        "removed": 3
+      },
+      "state_sha256": "fd9e491e3914764bd31aefb4b08f9375f1bf4e5adb64ec62a72c28211605ec7d",
+      "status": "Running",
+      "events": [
+        [
+          "defense",
+          6,
+          9
+        ]
+      ]
+    },
+    {
+      "tick": 23,
+      "counts": {
+        "human": 13,
+        "zombie": 33,
+        "removed": 4
+      },
+      "state_sha256": "f24a94f625baec62303d4047fb8f6d8e057043127e785ec258950d0f3f8cd8b0",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          16,
+          20
+        ],
+        [
+          "infection",
+          17,
+          38
+        ],
+        [
+          "infection",
+          16,
+          13
+        ]
+      ]
+    },
+    {
+      "tick": 24,
+      "counts": {
+        "human": 10,
+        "zombie": 36,
+        "removed": 4
+      },
+      "state_sha256": "2707adf6dce2b245ddad4492e10823294e74c38f8e7f22fe93418113268e5cc7",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          16,
+          39
+        ],
+        [
+          "infection",
+          49,
+          12
+        ],
+        [
+          "infection",
+          16,
+          36
+        ],
+        [
+          "infection",
+          16,
+          3
+        ],
+        [
+          "infection",
+          16,
+          24
+        ],
+        [
+          "infection",
+          16,
+          37
+        ],
+        [
+          "infection",
+          16,
+          18
+        ],
+        [
+          "defense",
+          14,
+          16
+        ],
+        [
+          "infection",
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "tick": 25,
+      "counts": {
+        "human": 2,
+        "zombie": 43,
+        "removed": 5
+      },
+      "state_sha256": "550b0b6de445226160927ddefc1bd0f720fb2e8d7d62aa7d25fda5db872cd03b",
+      "status": "Running",
+      "events": []
+    },
+    {
+      "tick": 26,
+      "counts": {
+        "human": 2,
+        "zombie": 43,
+        "removed": 5
+      },
+      "state_sha256": "451556c5ebeb6bdaa509b22aa1db5f4993c4b58eea71cbc80a18060781651f16",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          33,
+          14
+        ]
+      ]
+    },
+    {
+      "tick": 27,
+      "counts": {
+        "human": 1,
+        "zombie": 44,
+        "removed": 5
+      },
+      "state_sha256": "a39ca68c07e47d8fee70c32843750708715138ec56cf6f0f564ce6f7a3c427c4",
+      "status": "Running",
+      "events": [
+        [
+          "defense",
+          28,
+          20
+        ]
+      ]
+    },
+    {
+      "tick": 28,
+      "counts": {
+        "human": 1,
+        "zombie": 43,
+        "removed": 6
+      },
+      "state_sha256": "5866c9a38704c3912d215331a691743bfee05d07e31639995ff2258fd0fb73d9",
+      "status": "Running",
+      "events": []
+    },
+    {
+      "tick": 29,
+      "counts": {
+        "human": 1,
+        "zombie": 43,
+        "removed": 6
+      },
+      "state_sha256": "3004d2178e6a105b45e8e1de4b3bac248f2610ee027b694f98093e21620dd99d",
+      "status": "Running",
+      "events": [
+        [
+          "infection",
+          35,
+          28
+        ]
+      ]
+    },
+    {
+      "tick": 30,
+      "counts": {
+        "human": 0,
+        "zombie": 44,
+        "removed": 6
+      },
+      "state_sha256": "f13814eb653e029dbd5b968e3e834792c50f66dbb013b304c43001ad59762efa",
+      "status": "Overrun",
+      "events": []
+    }
+  ]
+}

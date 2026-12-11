@@ -1,0 +1,111 @@
+{
+  "version": 0,
+  "semantics": "Finite closed-world domain ontology plus executable constraints. Class membership is evaluated per tick; classes human/zombie/removed are disjoint current states.",
+  "classes": {
+    "Agent": null,
+    "Human": "Agent",
+    "Zombie": "Agent",
+    "Removed": "Agent",
+    "Environment": null,
+    "Event": null
+  },
+  "states": [
+    "human",
+    "zombie",
+    "removed"
+  ],
+  "relations": {
+    "locatedIn": [
+      "Agent",
+      "Environment"
+    ],
+    "actor": [
+      "Event",
+      "Agent"
+    ],
+    "target": [
+      "Event",
+      "Agent"
+    ]
+  },
+  "transitions": {
+    "infection": [
+      "zombie",
+      "human",
+      "removed"
+    ],
+    "defense": [
+      "human",
+      "zombie",
+      "removed"
+    ]
+  },
+  "invariants": [
+    "R1",
+    "R2",
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+  ],
+  "axioms": {
+    "R1": "Every agent has a stable unique ID, one position, and exactly one current kind; population and IDs are conserved.",
+    "R2": "Active agents move at most one cell per axis and remain inside the grid. Humans usually flee within range 4; zombies usually pursue within range 7. All movement reads the old snapshot.",
+    "R3": "An infection event has a zombie actor and human target and changes that target to zombie. Infection probability lies in [0,1].",
+    "R4": "A defense event has a human actor and zombie target and changes that target to removed. Defense is attempted before infection; its probability lies in [0,1].",
+    "R5": "Removed agents neither move nor participate in encounters.",
+    "R6": "All encounter proposals use the same moved snapshot. Newly infected humans first act as zombies next tick.",
+    "R7": "Each human proposes at most once. Resolve proposals in seeded order; skip a proposal if either participant no longer has the required kind.",
+    "R8": "Agents act automatically. Stop when humans or zombies reach zero or the tick limit is reached. The same seed, settings, code and Python version reproduce the trace.",
+    "R9": "An encounter is possible only within contact_radius under Chebyshev distance after movement."
+  },
+  "parameters": {
+    "width": 16,
+    "height": 12,
+    "humans": 40,
+    "zombies": 10,
+    "ticks": 40,
+    "infection": 0.55,
+    "defense": 0.1,
+    "contact_radius": 1
+  },
+  "competency_questions": [
+    {
+      "question": "Can a removed zombie infect a human?",
+      "answer": "No",
+      "tests": [
+        "T6",
+        "T12"
+      ]
+    },
+    {
+      "question": "Can a new zombie infect someone during the tick it is created?",
+      "answer": "No",
+      "tests": [
+        "T4"
+      ]
+    },
+    {
+      "question": "What happens when two humans defend against the same zombie?",
+      "answer": "One removal event is accepted; later proposals are skipped",
+      "tests": [
+        "T5"
+      ]
+    },
+    {
+      "question": "Which agents may be the actor and target of infection?",
+      "answer": "Zombie actor, human target",
+      "tests": [
+        "T1",
+        "T3"
+      ]
+    },
+    {
+      "question": "Does changing contact radius change encounter eligibility?",
+      "answer": "Yes",
+      "tests": [
+        "T9"
+      ]
+    }
+  ]
+}

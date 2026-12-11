@@ -1,0 +1,14 @@
+{
+  "initial_overrun": true,
+  "initial_contained": true,
+  "exact_time_limit": true,
+  "reject_width": true,
+  "reject_humans": true,
+  "reject_ticks": true,
+  "reject_infection": true,
+  "reject_defense": true,
+  "reject_contact_radius": true,
+  "all_eight_reproducible": true,
+  "sufficient_raw_runs": true,
+  "syntax": true
+}

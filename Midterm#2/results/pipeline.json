@@ -1,0 +1,424 @@
+{
+  "python": "3.15.0",
+  "platform": "macOS-26.1-arm64-arm-64bit-Mach-O",
+  "provenance": "ChatGPT-assisted artifacts; naive/stale are injected faults, not sampled AI responses",
+  "source_sha256": {
+    "AI_RECORD.md": "e21a0f90f311b5baec05c971c4808a803c0c8081d2a8865077432b684d52e6b5",
+    "Midterm#2.py": "679b89f00ea714443b10be6808f8a99b5fd6b3be7ca29a605c37f03fcc6f7660",
+    "PROMPTS.md": "7f6b9d536f03dfd246649eaf162cff1d264e60a05186421d0c5d56ff23aea0bd",
+    "README.md": "9c8f848035814b4be84ebcdc4fb3ad93951855c9f5697529a17e0841abe4308d",
+    "REPORT.md": "273bf8b2aa9b9c0b55e809801b0897f355a5ee0d860d6b134ebbd31de6ff9a85",
+    "build_pdf.swift": "1638d942ff2f1933dc81455bc3b6774c5715a3f199e41033baba4aae0918743c",
+    "checks.py": "33d1ee2bac121d36d26abcda3cbf5515a2fd7a820228df21a2c8480fbcdd5545",
+    "ontology_v0.json": "7e5fcc2058e66ae0cae4cf483ade2151caf287da9680eae49cb4ee859c29d044",
+    "ontology_v1.json": "25e83e29274e0b28ef034ebf4829357d0a6d7f2dba265232e86ee8f279c2493d",
+    "ontology_v2.json": "9f3a4780290b0c7187a3c2772eeb18b560d236a4bbb3980aa1511a695a94bd78"
+  },
+  "gates": [
+    {
+      "demo": "invalid_ontology",
+      "candidate": "advance",
+      "ontology_version": 0,
+      "ontology_errors": [
+        "R3/R4: infection must change human to zombie; defense removes zombie"
+      ],
+      "tests": [],
+      "accepted": false,
+      "ontology_sha256": "815567ddca6b6ac7d6dd62259d3c372770826fd2b02ac55cd3390f3df732483a"
+    },
+    {
+      "demo": "faulty_baseline",
+      "candidate": "naive",
+      "ontology_version": 1,
+      "ontology_errors": [],
+      "tests": [
+        {
+          "id": "T1",
+          "passed": true,
+          "detail": "R3: infection changes exactly one human into a zombie"
+        },
+        {
+          "id": "T2",
+          "passed": false,
+          "detail": "R4: certain defense removes the zombie and preserves the human"
+        },
+        {
+          "id": "T3",
+          "passed": false,
+          "detail": "R3/R4: zero probabilities produce no state change or event"
+        },
+        {
+          "id": "T4",
+          "passed": false,
+          "detail": "R6: newly infected agents cannot infect another human in the same tick"
+        },
+        {
+          "id": "T5",
+          "passed": false,
+          "detail": "R7: two defense proposals against one zombie commit only one event"
+        },
+        {
+          "id": "T6",
+          "passed": false,
+          "detail": "R5: removed agents stay fixed and generate no events"
+        },
+        {
+          "id": "T7",
+          "passed": false,
+          "detail": "R2: edge movement remains within the environment over 20 seeds"
+        },
+        {
+          "id": "T8",
+          "passed": true,
+          "detail": "R2: a seeded human flees and a zombie pursues using the old positions"
+        },
+        {
+          "id": "T9",
+          "passed": true,
+          "detail": "R9: adjacent encounter obeys this ontology's contact radius"
+        },
+        {
+          "id": "T10",
+          "passed": true,
+          "detail": "R1: identities and population are preserved"
+        },
+        {
+          "id": "T11",
+          "passed": true,
+          "detail": "R8: a seed reproduces both movement and event order"
+        },
+        {
+          "id": "T12",
+          "passed": true,
+          "detail": "R5: a removed zombie cannot infect a human"
+        }
+      ],
+      "accepted": false,
+      "ontology_sha256": "bf92ded3e95c218e49780816c2a2c964d0bac8ecdfd42a7e3c2b8f30a67b46d4"
+    },
+    {
+      "demo": "repaired_v1",
+      "candidate": "advance",
+      "ontology_version": 1,
+      "ontology_errors": [],
+      "tests": [
+        {
+          "id": "T1",
+          "passed": true,
+          "detail": "R3: infection changes exactly one human into a zombie"
+        },
+        {
+          "id": "T2",
+          "passed": true,
+          "detail": "R4: certain defense removes the zombie and preserves the human"
+        },
+        {
+          "id": "T3",
+          "passed": true,
+          "detail": "R3/R4: zero probabilities produce no state change or event"
+        },
+        {
+          "id": "T4",
+          "passed": true,
+          "detail": "R6: newly infected agents cannot infect another human in the same tick"
+        },
+        {
+          "id": "T5",
+          "passed": true,
+          "detail": "R7: two defense proposals against one zombie commit only one event"
+        },
+        {
+          "id": "T6",
+          "passed": true,
+          "detail": "R5: removed agents stay fixed and generate no events"
+        },
+        {
+          "id": "T7",
+          "passed": true,
+          "detail": "R2: edge movement remains within the environment over 20 seeds"
+        },
+        {
+          "id": "T8",
+          "passed": true,
+          "detail": "R2: a seeded human flees and a zombie pursues using the old positions"
+        },
+        {
+          "id": "T9",
+          "passed": true,
+          "detail": "R9: adjacent encounter obeys this ontology's contact radius"
+        },
+        {
+          "id": "T10",
+          "passed": true,
+          "detail": "R1: identities and population are preserved"
+        },
+        {
+          "id": "T11",
+          "passed": true,
+          "detail": "R8: a seed reproduces both movement and event order"
+        },
+        {
+          "id": "T12",
+          "passed": true,
+          "detail": "R5: a removed zombie cannot infect a human"
+        }
+      ],
+      "accepted": true,
+      "ontology_sha256": "bf92ded3e95c218e49780816c2a2c964d0bac8ecdfd42a7e3c2b8f30a67b46d4"
+    },
+    {
+      "demo": "stale_v2",
+      "candidate": "stale",
+      "ontology_version": 2,
+      "ontology_errors": [],
+      "tests": [
+        {
+          "id": "T1",
+          "passed": true,
+          "detail": "R3: infection changes exactly one human into a zombie"
+        },
+        {
+          "id": "T2",
+          "passed": true,
+          "detail": "R4: certain defense removes the zombie and preserves the human"
+        },
+        {
+          "id": "T3",
+          "passed": true,
+          "detail": "R3/R4: zero probabilities produce no state change or event"
+        },
+        {
+          "id": "T4",
+          "passed": false,
+          "detail": "R6: newly infected agents cannot infect another human in the same tick"
+        },
+        {
+          "id": "T5",
+          "passed": true,
+          "detail": "R7: two defense proposals against one zombie commit only one event"
+        },
+        {
+          "id": "T6",
+          "passed": true,
+          "detail": "R5: removed agents stay fixed and generate no events"
+        },
+        {
+          "id": "T7",
+          "passed": true,
+          "detail": "R2: edge movement remains within the environment over 20 seeds"
+        },
+        {
+          "id": "T8",
+          "passed": true,
+          "detail": "R2: a seeded human flees and a zombie pursues using the old positions"
+        },
+        {
+          "id": "T9",
+          "passed": false,
+          "detail": "R9: adjacent encounter obeys this ontology's contact radius"
+        },
+        {
+          "id": "T10",
+          "passed": true,
+          "detail": "R1: identities and population are preserved"
+        },
+        {
+          "id": "T11",
+          "passed": true,
+          "detail": "R8: a seed reproduces both movement and event order"
+        },
+        {
+          "id": "T12",
+          "passed": true,
+          "detail": "R5: a removed zombie cannot infect a human"
+        }
+      ],
+      "accepted": false,
+      "ontology_sha256": "25f9c18cc5b4fd848cd2cd96de34a3b98ed9ae833023d07697feb85d1f39635d"
+    },
+    {
+      "demo": "repaired_v2",
+      "candidate": "advance",
+      "ontology_version": 2,
+      "ontology_errors": [],
+      "tests": [
+        {
+          "id": "T1",
+          "passed": true,
+          "detail": "R3: infection changes exactly one human into a zombie"
+        },
+        {
+          "id": "T2",
+          "passed": true,
+          "detail": "R4: certain defense removes the zombie and preserves the human"
+        },
+        {
+          "id": "T3",
+          "passed": true,
+          "detail": "R3/R4: zero probabilities produce no state change or event"
+        },
+        {
+          "id": "T4",
+          "passed": true,
+          "detail": "R6: newly infected agents cannot infect another human in the same tick"
+        },
+        {
+          "id": "T5",
+          "passed": true,
+          "detail": "R7: two defense proposals against one zombie commit only one event"
+        },
+        {
+          "id": "T6",
+          "passed": true,
+          "detail": "R5: removed agents stay fixed and generate no events"
+        },
+        {
+          "id": "T7",
+          "passed": true,
+          "detail": "R2: edge movement remains within the environment over 20 seeds"
+        },
+        {
+          "id": "T8",
+          "passed": true,
+          "detail": "R2: a seeded human flees and a zombie pursues using the old positions"
+        },
+        {
+          "id": "T9",
+          "passed": true,
+          "detail": "R9: adjacent encounter obeys this ontology's contact radius"
+        },
+        {
+          "id": "T10",
+          "passed": true,
+          "detail": "R1: identities and population are preserved"
+        },
+        {
+          "id": "T11",
+          "passed": true,
+          "detail": "R8: a seed reproduces both movement and event order"
+        },
+        {
+          "id": "T12",
+          "passed": true,
+          "detail": "R5: a removed zombie cannot infect a human"
+        }
+      ],
+      "accepted": true,
+      "ontology_sha256": "25f9c18cc5b4fd848cd2cd96de34a3b98ed9ae833023d07697feb85d1f39635d"
+    }
+  ],
+  "runs": [
+    {
+      "version": 1,
+      "seed": 42,
+      "tick": 18,
+      "counts": {
+        "human": 0,
+        "zombie": 37,
+        "removed": 13
+      },
+      "state_sha256": "cce84d2b8525c721d90b3d3e4052c1c3e47c89e54c95228414fa428667c79152",
+      "status": "Overrun",
+      "events": [],
+      "event_count": 53
+    },
+    {
+      "version": 1,
+      "seed": 43,
+      "tick": 24,
+      "counts": {
+        "human": 0,
+        "zombie": 41,
+        "removed": 9
+      },
+      "state_sha256": "11c55bb8632e48aa8b75cfcd8cb7b44287a7ec07838c0f39b454102b4f29853b",
+      "status": "Overrun",
+      "events": [],
+      "event_count": 49
+    },
+    {
+      "version": 1,
+      "seed": 44,
+      "tick": 24,
+      "counts": {
+        "human": 0,
+        "zombie": 39,
+        "removed": 11
+      },
+      "state_sha256": "fa521b8507cea740e36d457377762eb118f08a6542d387ff45ca7f1deb1394c2",
+      "status": "Overrun",
+      "events": [],
+      "event_count": 51
+    },
+    {
+      "version": 1,
+      "seed": 45,
+      "tick": 14,
+      "counts": {
+        "human": 0,
+        "zombie": 42,
+        "removed": 8
+      },
+      "state_sha256": "ef99c5eb68dba328f32cdb160e4f174d357ab5f753da47f9f9ba321314cc4262",
+      "status": "Overrun",
+      "events": [],
+      "event_count": 48
+    },
+    {
+      "version": 2,
+      "seed": 42,
+      "tick": 40,
+      "counts": {
+        "human": 1,
+        "zombie": 44,
+        "removed": 5
+      },
+      "state_sha256": "1807899578d2ef7c93b5713f8e9f7bfc62f76ee8d515dc2596292011aad0c241",
+      "status": "Time limit",
+      "events": [],
+      "event_count": 44
+    },
+    {
+      "version": 2,
+      "seed": 43,
+      "tick": 40,
+      "counts": {
+        "human": 3,
+        "zombie": 39,
+        "removed": 8
+      },
+      "state_sha256": "0e0ce0eaea6e38e71bab15226d50fc163b67481a7a654878f27ccbe4a2ce0399",
+      "status": "Time limit",
+      "events": [],
+      "event_count": 45
+    },
+    {
+      "version": 2,
+      "seed": 44,
+      "tick": 40,
+      "counts": {
+        "human": 2,
+        "zombie": 39,
+        "removed": 9
+      },
+      "state_sha256": "23e15898ec3ac310764d1324da559c74dd8ace3030de1b0729dc55be99012f09",
+      "status": "Time limit",
+      "events": [],
+      "event_count": 47
+    },
+    {
+      "version": 2,
+      "seed": 45,
+      "tick": 30,
+      "counts": {
+        "human": 0,
+        "zombie": 44,
+        "removed": 6
+      },
+      "state_sha256": "f13814eb653e029dbd5b968e3e834792c50f66dbb013b304c43001ad59762efa",
+      "status": "Overrun",
+      "events": [],
+      "event_count": 46
+    }
+  ]
+}

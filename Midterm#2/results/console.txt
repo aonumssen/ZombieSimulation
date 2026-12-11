@@ -1,0 +1,23 @@
+invalid_ontology: REJECT (0/0 checks)
+  R3/R4: infection must change human to zombie; defense removes zombie
+faulty_baseline: REJECT (6/12 checks)
+  T2: R4: certain defense removes the zombie and preserves the human
+  T3: R3/R4: zero probabilities produce no state change or event
+  T4: R6: newly infected agents cannot infect another human in the same tick
+  T5: R7: two defense proposals against one zombie commit only one event
+  T6: R5: removed agents stay fixed and generate no events
+  T7: R2: edge movement remains within the environment over 20 seeds
+repaired_v1: ACCEPT (12/12 checks)
+stale_v2: REJECT (10/12 checks)
+  T4: R6: newly infected agents cannot infect another human in the same tick
+  T9: R9: adjacent encounter obeys this ontology's contact radius
+repaired_v2: ACCEPT (12/12 checks)
+v1 seed 42: tick 18, {'human': 0, 'zombie': 37, 'removed': 13}, Overrun, 53 events
+v1 seed 43: tick 24, {'human': 0, 'zombie': 41, 'removed': 9}, Overrun, 49 events
+v1 seed 44: tick 24, {'human': 0, 'zombie': 39, 'removed': 11}, Overrun, 51 events
+v1 seed 45: tick 14, {'human': 0, 'zombie': 42, 'removed': 8}, Overrun, 48 events
+v2 seed 42: tick 40, {'human': 1, 'zombie': 44, 'removed': 5}, Time limit, 44 events
+v2 seed 43: tick 40, {'human': 3, 'zombie': 39, 'removed': 8}, Time limit, 45 events
+v2 seed 44: tick 40, {'human': 2, 'zombie': 39, 'removed': 9}, Time limit, 47 events
+v2 seed 45: tick 30, {'human': 0, 'zombie': 44, 'removed': 6}, Overrun, 46 events
+All expected decisions verified; only passing candidates produced release traces.
