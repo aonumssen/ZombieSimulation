@@ -21,7 +21,8 @@ STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
 
 def csv_data(simulation):
     buffer = io.StringIO(newline="")
-    writer = csv.DictWriter(buffer, fieldnames=["tick", "human", "infected", "zombie", "removed"])
+    writer = csv.DictWriter(buffer, fieldnames=["tick", "human", "infected", "zombie", "removed"],
+                            lineterminator="\n")
     writer.writeheader()
     writer.writerows(simulation.history)
     return buffer.getvalue()

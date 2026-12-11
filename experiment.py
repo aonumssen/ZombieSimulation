@@ -55,7 +55,7 @@ def main():
                 histories[name] = sim.history
                 (output / f"{name}.csv").write_text(csv_data(sim), encoding="utf-8")
     with (output / "trials.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(trials[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(trials[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(trials)
     plot(histories, output / "population.svg")
