@@ -41,11 +41,11 @@ def fresh_seed():
 
 @dataclass(frozen=True)
 class Config:
-    humans: int = 9500
-    zombies: int = 500
+    humans: int = 100
+    zombies: int = 10
     ticks: int = 500
-    width: int = 200
-    height: int = 200
+    width: int = 48
+    height: int = 30
     infection: float | None = None
     defense: float = 0.10
     seed: int = field(default_factory=fresh_seed)

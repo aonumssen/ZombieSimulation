@@ -21,14 +21,14 @@ python3 simulation.py --headless
 For a smaller outbreak that is easier to watch:
 
 ```bash
-python3 simulation.py --humans 190 --zombies 10 --width 28 --height 28
+python3 simulation.py --humans 30 --zombies 3 --width 32 --height 20
 ```
 
 On Windows, `py` can replace `python3`. The simulations use Python's standard library, so no extra packages or database server are needed.
 
 ## What happens in a run
 
-The default starts with 9,500 humans and 500 zombies and stops after at most 500 ticks. A tick is one round of decisions, movement, and encounters.
+The default starts with 100 humans and 10 zombies on a 48 by 30 grid and stops after at most 500 ticks. The humans include 70 civilians, 20 fighters, and 10 doctors. A tick is one round of decisions, movement, and encounters.
 
 | Human role | Starting share | What they do | Color |
 |---|---:|---|---|
