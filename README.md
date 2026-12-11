@@ -96,7 +96,7 @@ Humans detect zombies within four cells; zombies detect humans within seven cell
 
 Successful defense removes a zombie. Otherwise, infection may turn the human into a zombie. Newly infected agents first act as zombies on the next tick. Removed zombies stay in the population total but cannot move or infect anyone.
 
-Workers share integer arrays through a temporary memory-mapped file. Each worker writes only its assigned destinations and search results. The main process applies infections and removals and performs database writes. This keeps state updates and SQLite transactions orderly.
+Stage 2 stores agents in a regular list of `(x, y, kind)` tuples. Workers receive a copy of the current agents and neighbor grid, calculate their assigned batch, and return results. The main process applies movement, resolves infections and removals, and writes to SQLite. This keeps updates orderly without shared-memory setup. The combined `simulation.py` retains its original shared-memory implementation.
 
 Stage 2 uses local neighbor searches and simultaneous encounter proposals. If a proposed target zombie has already been removed during resolution, that proposal is skipped. These changes make the larger simulation practical and repeatable, so Stage 2 does not reproduce Stage 1's exact trajectories.
 
