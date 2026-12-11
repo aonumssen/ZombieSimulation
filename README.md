@@ -7,8 +7,29 @@ An autonomous zombie outbreak simulation. Humans flee, zombies pursue, and encou
 | Stage 1 | [stage1.py](stage1.py) | Small prototype with an observation window |
 | Stage 2 | [stage2.py](stage2.py) | Separate assignment: larger populations, SQLite, and parallel processing |
 | Combined | [simulation.py](simulation.py) | Complete simulation: visual observation, SQLite, and parallel processing |
+| Midterm #1 | [Midterm#1.py](Midterm%231.py) | OOP design separating live simulation state from memory or SQLite storage |
 
-Each file runs independently. Keep `stage2.py` for the Stage 2 assignment and use `simulation.py` as the combined project. All three use the Python standard library; no packages or database server need to be installed.
+Each file runs independently. Keep `stage2.py` for the Stage 2 assignment and use `simulation.py` as the combined project. All files use the Python standard library; no packages or database server need to be installed.
+
+## Midterm #1
+
+The separate assignment file includes the design explanation at the top. `Simulation` receives a `StateStore` interface with `load()` and `save()` methods. `MemoryStore` keeps an immutable snapshot in a Python object; `SQLiteStore` saves the complete live snapshot to a database after every tick. The agents, environment settings, seed, and current tick are all included. Storage and serialization decisions stay in the storage classes, so switching backends requires no changes to the simulation rules.
+
+Run the demonstration, which checks every state across both backends and verifies a saved run can resume:
+
+```bash
+python3 'Midterm#1.py'
+python3 'Midterm#1.py' --test
+```
+
+To save a checkpoint after 10 ticks and continue it in a second process:
+
+```bash
+python3 'Midterm#1.py' --storage sqlite --pause-at 10
+python3 'Midterm#1.py' --storage sqlite --resume
+```
+
+The default demonstration uses a temporary database. `--storage sqlite` saves to `midterm1.sqlite3`; `--db` selects another file. Each database holds one current run, and starting without `--resume` replaces its checkpoint. Resuming uses the saved settings. `--storage memory` runs in memory only. The assignment keeps Stage 2's movement and encounter rules with one computing process and a smaller default population; it has no observation window.
 
 
 ## Combined simulation
