@@ -28,7 +28,7 @@ On Windows, `py` can replace `python3`. The simulations use Python's standard li
 
 ## What happens in a run
 
-The default starts with 100 humans and 10 zombies on a 48 by 30 grid and stops after at most 500 ticks. The humans include 70 civilians, 20 fighters, and 10 doctors. A tick is one round of decisions, movement, and encounters.
+The default starts with 500 humans and 75 zombies on a 48 by 30 grid and stops after at most 500 ticks. The humans include 350 civilians, 100 fighters, and 50 doctors. A tick is one round of decisions, movement, and encounters.
 
 | Human role | Starting share | What they do | Color |
 |---|---:|---|---|

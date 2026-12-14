@@ -41,8 +41,8 @@ def fresh_seed():
 
 @dataclass(frozen=True)
 class Config:
-    humans: int = 100
-    zombies: int = 10
+    humans: int = 500
+    zombies: int = 75
     ticks: int = 500
     width: int = 48
     height: int = 30
